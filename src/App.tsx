@@ -20,17 +20,14 @@ export default function App() {
   const { state } = useAuth();
   return (
     <div className="min-h-screen">
-      <a
-        href="#konten"
-        onClick={(e) => {
-          // HashRouter memakai hash untuk rute; fokuskan <main> tanpa mengubah hash.
-          e.preventDefault();
-          document.getElementById('konten')?.focus();
-        }}
+      {/* Tombol (bukan tautan): HashRouter memakai hash untuk rute, jadi cukup memindahkan fokus ke <main>. */}
+      <button
+        type="button"
+        onClick={() => document.getElementById('konten')?.focus()}
         className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-30 focus:rounded-md focus:bg-leaf-600 focus:px-3 focus:py-2 focus:text-white"
       >
         Langsung ke konten
-      </a>
+      </button>
       <header className="border-b border-leaf-100 bg-white">
         <nav className="mx-auto flex max-w-3xl items-center gap-1 px-4 py-2" aria-label="Utama">
           <NavLink to="/" end className="mr-3 flex items-center gap-2" aria-label="Kebunku, ke beranda">
