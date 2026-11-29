@@ -1,0 +1,114 @@
+{
+ "_meta": {
+  "note": "Revisi sesi 2b. Tampilkan 'informasi belum cukup' pada semua butir 'open'.",
+  "verifiedAt": "2026-11-29"
+ },
+ "gaps": [
+  {
+   "id": "GAP-01",
+   "topic": "Soil",
+   "status": "sebagian",
+   "closed": [
+    "Kelas pH, C-organik, N (kutipan sekunder) KB-SOIL-002/003",
+    "Uji jari 3 kelas KB-SOIL-004",
+    "Drainase dan komposit KB-SOIL-006/007",
+    "Ketelitian pH lapangan KB-SOIL-005"
+   ],
+   "open": [
+    "S17 hlm 65-133 belum terbaca (Tabel 6 tekstur 12 kelas, salinitas Tabel 13)",
+    "S18 tidak dibaca penuh: tabel asli, kelas P/K, kapan perlu lab terperinci",
+    "Aturan kapur/dolomit/sulfur universal; sulfur tanpa sumber; pot/raised bed"
+   ],
+   "detail": "Butuh unggah PDF S17 hlm 65-133 dan S18 lampiran kriteria."
+  },
+  {
+   "id": "GAP-02",
+   "topic": "Organic materials",
+   "status": "sebagian",
+   "closed": [
+    "Entri kualitatif 7 bahan KB-ORG-001..007 (snippet, confidence rendah)"
+   ],
+   "open": [
+    "Dosis/cara pakai langsung ampas kopi, abu, cangkang telur",
+    "C/N dan perilaku sekam mentah, serbuk gergaji mentah di tanah",
+    "Prosedur vermikompos dan kematangan (dokumen penuh)",
+    "Tidak ada satu pun sumber Kementan/BRMP khusus ampas kopi, abu, cangkang telur"
+   ],
+   "detail": "Semua dari snippet/abstrak perguruan tinggi."
+  },
+  {
+   "id": "GAP-03",
+   "topic": "Chemical fertilizer",
+   "status": "sebagian",
+   "closed": [
+    "Dosis urea, pukan, kapur untuk 6 sayuran daun dari S31 dokumen penuh (konteks terbatas) KB-FERT-102..104",
+    "Kunci gejala posisi daun (rendah) KB-NUT-101..103"
+   ],
+   "open": [
+    "Gejala kelebihan K/P/Mg/mikro",
+    "SP-36, KCl, ZA, NPK, mikro; dosis pot/fase/berdasarkan uji tanah",
+    "Kunci WorldVeg perlu verifikasi dari berkas asli",
+    "Rekomendasi pemupukan resmi berbasis uji tanah (Permentan/Balittanah)"
+   ],
+   "detail": "Kalkulator pupuk tetap dibatasi; lihat KB-FERT-105."
+  },
+  {
+   "id": "GAP-04",
+   "topic": "Compost",
+   "status": "informasi_belum_cukup",
+   "detail": "Tidak dikerjakan di sesi 2b: ambang suhu tumpukan, kelembapan, GI, C/N lokal."
+  },
+  {
+   "id": "GAP-05",
+   "topic": "Pest/Disease",
+   "status": "sebagian",
+   "closed": [
+    "Daftar hama/penyakit kunci bayam, sawi, kangkung, selada, bawang daun KB-PEST-101..105"
+   ],
+   "open": [
+    "Gejala visual per hama, ambang kerusakan",
+    "Seledri, pakchoi detail, penyakit Brassica daun (hanya daftar isi kubis)",
+    "Resep pestisida nabati (S12 belum dibaca; S57 hanya abstrak)"
+   ],
+   "detail": "Resep dan dosis pestisida tetap tidak boleh masuk."
+  },
+  {
+   "id": "GAP-06",
+   "topic": "Water",
+   "status": "sebagian",
+   "closed": [
+    "Bayam 4 dan 8 L/m²/hari; pedoman kualitatif 5 komoditas KB-WATER-101/102"
+   ],
+   "open": [
+    "Volume komoditas lain, pot, fase",
+    "Ambang hujan, konversi kapasitas lapang, mulsa"
+   ],
+   "detail": "Kalender tidak dijadikan aturan."
+  },
+  {
+   "id": "GAP-07",
+   "topic": "Weather",
+   "status": "keputusan_sementara",
+   "detail": "Tidak diubah. Open-Meteo opsional dengan atribusi (S22)",
+   "decision": "Open-Meteo opsional dengan atribusi; tinjau bila komersial."
+  },
+  {
+   "id": "GAP-08",
+   "topic": "Catalog",
+   "status": "informasi_belum_cukup",
+   "detail": "Sebagian dilengkapi S31 untuk seledri/selada/pakchoi/bawang daun; cabai, tomat, timun, pare, kacang, rimpang, serai, kelor belum."
+  },
+  {
+   "id": "GAP-09",
+   "topic": "Process",
+   "status": "terbuka",
+   "detail": "S31 mungkin duplikat S01-S08; dokumen Phase 1-2 tidak ada di zip sehingga ID tidak bisa dideduplikasi."
+  },
+  {
+   "id": "GAP-10",
+   "topic": "Process",
+   "status": "terbuka",
+   "detail": "Alat baca web hanya mengembalikan awal dokumen (±40k token); halaman lanjut S17/S18 butuh unggahan berkas atau pemotongan manual."
+  }
+ ]
+}

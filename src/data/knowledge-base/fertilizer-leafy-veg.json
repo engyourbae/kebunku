@@ -1,0 +1,179 @@
+{
+ "entries": [
+  {
+   "id": "KB-FERT-101",
+   "category": "Chemical fertilizer",
+   "plants": [
+    "bayam",
+    "sawi",
+    "selada",
+    "pakcoy",
+    "bawang daun",
+    "seledri"
+   ],
+   "title": "Syarat pH per komoditas sayuran daun (Juknis BPTP Riau 2014)",
+   "content": "Bayam pH 6-7 (tak tumbuh baik di luar kisaran, tumbuh sampai 1000 mdpl). Caisin/sawi pH 6-6,5, suhu 15-20 °C. Selada pH 5-6,5. Pakchoi pH 5,5-6. Bawang daun pH 6,5-7,5 (250-1500 mdpl). Kangkung dan seledri: pH tidak disebut.",
+   "recommendation": "Dipakai sebagai pembanding pH terukur pengguna, bukan pemicu otomatis tindakan. Angka antar komoditas bukan hasil uji tanah.",
+   "sourceIds": [
+    "S31"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "dokumen-penuh-dibaca",
+   "readLevel": "dokumen-penuh",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Juknis regional 2014 tanpa rujukan per angka; pakchoi/sawi pH berbeda 5,5-6 vs 6-6,5 untuk spesies yang sama (B. sinensis).",
+   "applicability": "Dataran rendah 0-500 mdpl.",
+   "values": {
+    "bayam": "6-7",
+    "caisin_sawi": "6-6,5",
+    "selada": "5-6,5",
+    "pakchoi": "5,5-6",
+    "bawang_daun": "6,5-7,5",
+    "kangkung": null,
+    "seledri": null
+   }
+  },
+  {
+   "id": "KB-FERT-102",
+   "category": "Chemical fertilizer",
+   "plants": [
+    "bayam",
+    "sawi",
+    "selada",
+    "pakcoy",
+    "bawang daun",
+    "seledri",
+    "kangkung"
+   ],
+   "title": "Pupuk susulan nitrogen sayuran daun (dosis acuan juknis)",
+   "content": "Urea susulan: bayam 150 kg/ha (15 g/m²) disiram larutan sore hari 10 HST; caisin 130 kg/ha (13 g/m²) 2-3 MST ditabur larikan; selada 150 kg/ha (15 g/m²) 2 MST; pakchoi 100 kg/ha (10 g/m²) 2 MST; bawang daun 100 kg/ha (10 g/m²) 2 MST; seledri 100 kg/ha (10 g/m²) 2 MST. Kangkung air: 50-100 kg N/ha setelah tumbuh (satuan N, bukan urea). Kangkung darat: tidak ada dosis tegas.",
+   "recommendation": "Kalkulator boleh mengonversi kg/ha ke g/m² (kg/ha ÷ 10) dan ke luas bedengan pengguna, dengan label 'acuan juknis, bukan rekomendasi uji tanah'. Tampilkan hanya setelah pengguna mengonfirmasi: bedengan lahan terbuka, <500 mdpl, komoditas tercantum; bukan pot. Ditabur dalam larikan; hindari butir mengenai daun (KB-NUT-104).",
+   "sourceIds": [
+    "S31"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "rendah",
+   "validationStatus": "dokumen-penuh-dibaca-konteks-terbatas",
+   "readLevel": "dokumen-penuh",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Dosis tunggal regional, tanpa dasar uji tanah, tanpa varian pot/fase/varietas. Konversi N kangkung air ke urea butuh kadar N produk: informasi belum cukup. NPK Mutiara dikecualikan (KB-FERT-105).",
+   "applicability": "Lahan terbuka dataran rendah.",
+   "values": {
+    "urea_kg_ha": {
+     "bayam": 150,
+     "caisin_sawi": 130,
+     "selada": 150,
+     "pakchoi": 100,
+     "bawang_daun": 100,
+     "seledri": 100
+    },
+    "timing": {
+     "bayam": "10 HST, sore",
+     "caisin_sawi": "2-3 MST",
+     "selada": "2 MST",
+     "pakchoi": "2 MST",
+     "bawang_daun": "2 MST",
+     "seledri": "2 MST"
+    },
+    "kangkung_air_N_kg_ha": "50-100"
+   }
+  },
+  {
+   "id": "KB-FERT-103",
+   "category": "Organic fertilizer",
+   "plants": [
+    "bayam",
+    "sawi",
+    "selada",
+    "pakcoy",
+    "bawang daun",
+    "seledri",
+    "kangkung"
+   ],
+   "title": "Pupuk organik dasar sayuran daun (dosis acuan juknis)",
+   "content": "Bayam: kotoran ayam terfermentasi 4 kg/m² (3 hari sebelum tanam). Caisin: pupuk kandang 10 t/ha (±1 kg/m²), 3 hari sebelum tanam. Kangkung darat: pupuk kandang kuda/domba 1 kg/m² (10 t/ha). Selada, pakchoi, bawang daun, seledri: kotoran ayam terfermentasi 2-4 kg/m². Seledri di bagian lahan juga menyebut 15 t/ha pupuk kandang matang.",
+   "recommendation": "Ditampilkan sebagai rentang acuan dengan peringatan ketidakkonsistenan antar komoditas (1 vs 2-4 kg/m²). Bahan harus terfermentasi/matang; basis berat segar/kering tidak ditentukan sumber. Tampilkan hanya setelah pengguna mengonfirmasi: bedengan lahan terbuka, <500 mdpl, komoditas tercantum; bukan pot.",
+   "sourceIds": [
+    "S31"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "rendah",
+   "validationStatus": "dokumen-penuh-dibaca-konteks-terbatas",
+   "readLevel": "dokumen-penuh",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Ketidakkonsistenan angka; kadar air bahan tidak dinyatakan; risiko salinitas/pembakaran akar tidak dibahas sumber.",
+   "applicability": "Lahan terbuka dataran rendah.",
+   "values": {
+    "kg_m2": {
+     "bayam": "4",
+     "caisin_sawi": "1",
+     "kangkung_darat": "1",
+     "selada": "2-4",
+     "pakchoi": "2-4",
+     "bawang_daun": "2-4",
+     "seledri": "2-4 (juga 15 t/ha tertulis)"
+    }
+   }
+  },
+  {
+   "id": "KB-FERT-104",
+   "category": "Chemical fertilizer",
+   "plants": [
+    "sawi",
+    "selada",
+    "pakcoy",
+    "bawang daun",
+    "seledri"
+   ],
+   "title": "Kapur/dolomit per komoditas di juknis sayuran daun",
+   "content": "Caisin: dolomit 0,75-1,23 t/ha, 3 minggu sebelum tanam, 'pada pH 5,9-6'. Selada: kalsit/dolomit 1,5 t/ha pada lahan asam, 3-4 minggu sebelum tanam. Pakchoi: dolomit/kalsit 1,5 t/ha bila pH terlalu rendah, 2-4 minggu sebelum tanam. Bawang daun: 1-2 t/ha bila pH <6,5. Seledri: 1-2 t/ha bila pH <6,5, tergantung pH. (1 t/ha = 100 g/m².)",
+   "recommendation": "Kalkulator kapur diizinkan hanya dengan pH terukur andal (lab; strip/lakmus ±0,5-1,0 tidak cukup untuk ambang 6,5) dan komoditas di atas. Selada/pakchoi tanpa ambang pH tertulis: tidak ada angka otomatis; tampilkan rentang dan 'ambang belum cukup'. Sulfur: informasi belum cukup.",
+   "sourceIds": [
+    "S31",
+    "S17"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "rendah",
+   "validationStatus": "dokumen-penuh-dibaca-konteks-terbatas",
+   "readLevel": "dokumen-penuh",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Tidak ada jenis tanah, kapasitas penyangga, atau pemicu pH untuk selada/pakchoi. Pemicu caisin (5,9-6) berdekatan dengan pH optimum sumber sendiri (6-6,5): ambigu.",
+   "applicability": "Lahan terbuka dataran rendah.",
+   "values": {
+    "t_ha": {
+     "caisin": "0,75-1,23",
+     "selada": "1,5",
+     "pakchoi": "1,5",
+     "bawang_daun": "1-2",
+     "seledri": "1-2"
+    },
+    "pemicu_pH": {
+     "bawang_daun": "<6,5",
+     "seledri": "<6,5",
+     "caisin": "5,9-6",
+     "selada": null,
+     "pakchoi": null
+    }
+   }
+  },
+  {
+   "id": "KB-FERT-105",
+   "category": "Safety",
+   "plants": [],
+   "title": "Isi juknis S31 yang DIBLOKIR atau tidak diadopsi",
+   "content": "(a) NPK Mutiara 50 kg/ha tertulis '0,5 g/m²'; secara aritmetika 50 kg/ha = 5 g/m², jadi tertulis salah. (b) Seledri: 'penambahan garam dapur' 2-4 MST tanpa dosis. (c) Kangkung: 'Urea 200 kg, TSP 200 kg, KCl 100 kg per ha' dengan konteks kalimat ambigu. (d) Perlakuan benih dengan fungisida bermerek (konsentrasi 0,1%, ±2 jam). (e) 'Pupuk cair 3 L/ha (0,3 ml/m²)' tanpa jenis produk. (f) Tidak ada dosis SP-36, KCl, ZA terpisah, mikro, pot, atau per fase.",
+   "recommendation": "Semua butir (a)-(f) tidak masuk kalkulator. Garam dapur bertentangan dengan peringatan salinitas master prompt. Fungisida/pupuk cair hanya mengikuti label produk terdaftar.",
+   "sourceIds": [
+    "S31"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "dokumen-penuh-dibaca",
+   "readLevel": "dokumen-penuh",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Pemeriksaan aritmetika penulis sesi, bukan klaim sumber.",
+   "applicability": "Pemfilteran data."
+  }
+ ]
+}

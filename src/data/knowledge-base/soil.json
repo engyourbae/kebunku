@@ -1,0 +1,155 @@
+{
+ "entries": [
+  {
+   "id": "KB-SOIL-001",
+   "category": "Soil",
+   "plants": [],
+   "title": "Uji laboratorium sebagai dasar rekomendasi pemupukan dan perbaikan tanah",
+   "content": "Petunjuk teknis Balittanah menyebut analisis tanah memberi data sifat kimia dan status hara, dan uji tanah dipakai untuk rekomendasi pemupukan. Pedoman BBSDLP 2017 menyatakan sifat yang tidak dapat diamati di lapangan harus dianalisis di laboratorium. Studi lain menilai status kesuburan dari KTK, kejenuhan basa, C-organik, P dan K terhadap kriteria Pusat Penelitian Tanah 1995.",
+   "recommendation": "Keputusan kapur/dolomit/sulfur atau pupuk dasar hanya muncul bila pengguna menginput hasil uji (lab atau alat ukur) dan ada ambang bersumber. Tanpa data: arahkan ke uji lab dan tampilkan 'informasi belum cukup'.",
+   "sourceIds": [
+    "S18",
+    "S17"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "sekunder",
+   "readLevel": "snippet+dokumen-sebagian",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Diperbarui sesi 2b. Tabel kriteria sebagian kini ada lewat kutipan (KB-SOIL-002/003). S18 tetap tidak dibaca penuh; S17 terbaca hlm 1-64.",
+   "applicability": "Alur keputusan."
+  },
+  {
+   "id": "KB-SOIL-002",
+   "category": "Soil",
+   "plants": [],
+   "title": "Kelas reaksi tanah (pH H2O) menurut kriteria Balittanah/PPT",
+   "content": "Tiga sumber mengutip kelas yang sama dengan selisih batas kecil: sangat masam <4,5; masam 4,5-5,5; agak masam 5,6-6,5 (satu sumber menulis 5,5-6,5); netral 6,6-7,5 (satu sumber menulis 6,6-7,6); agak alkalis 7,6-8,5; alkalis >8,5.",
+   "recommendation": "Dipakai hanya sebagai LABEL deskriptif atas pH terukur. Bukan target pH tanaman dan bukan pemicu kapur. Tampilkan alat ukur dan ketidakpastiannya (KB-SOIL-005).",
+   "sourceIds": [
+    "S32",
+    "S33",
+    "S34"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "sekunder-tabel-dikutip-3-sumber",
+   "readLevel": "snippet",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Dokumen asli S18 tidak dibaca. Metode ekstraksi (rasio tanah:air) tidak terverifikasi. Batas 5,5/5,6 dan 7,5/7,6 berbeda antar kutipan.",
+   "applicability": "Hasil ukur pH tanah mineral."
+  },
+  {
+   "id": "KB-SOIL-003",
+   "category": "Soil",
+   "plants": [],
+   "title": "Kelas C-organik dan N total tanah",
+   "content": "C-organik (%): <1 sangat rendah; 1-2 rendah; 2-3 sedang; 3-5 tinggi; >5 sangat tinggi. N total (%): <0,10 sangat rendah; 0,10-0,20 rendah; 0,21-0,50 sedang; 0,51-0,75 tinggi; >0,75 sangat tinggi (satu kutipan menulis >0,76). Kelas P dan K dikutip dengan metode ekstraksi berbeda (HCl 25% vs Olsen) dan satuan berbeda.",
+   "recommendation": "Hanya untuk hasil lab pengguna. Kelas P dan K TIDAK dimuat: informasi belum cukup sampai metode ekstraksi dipastikan dari S18 asli.",
+   "sourceIds": [
+    "S32",
+    "S33"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "sekunder-tabel-dikutip",
+   "readLevel": "snippet",
+   "verifiedAt": "2026-11-29",
+   "limitations": "P2O5 dan K bergantung metode; tidak dicampur. Angka kriteria bukan kebutuhan tanaman.",
+   "applicability": "Hasil laboratorium."
+  },
+  {
+   "id": "KB-SOIL-004",
+   "category": "Soil",
+   "plants": [],
+   "title": "Tekstur tanah dan uji jari",
+   "content": "Pedoman BBSDLP 2017 menetapkan tekstur 12 kelas (contoh: pasir, pasir berlempung, liat, liat berdebu) dan memakai botol air untuk membasahi tanah saat penetapan tekstur/konsistensi. Slide kuliah Unmul memberi deskripsi uji jari untuk tiga kelas: pasir (kasar sangat jelas, tidak melekat, tidak membentuk bola/gulungan), pasir berlempung (kasar jelas, sedikit melekat, bola mudah sekali hancur), lempung berpasir (kasar agak jelas, agak melekat, bola mudah hancur).",
+   "recommendation": "Uji jari di UI hanya untuk tiga kelas kasar di atas. Hasil lain: tampilkan 'informasi belum cukup, tabel S17 hlm 78 belum dibaca'.",
+   "sourceIds": [
+    "S17",
+    "S61"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "rendah",
+   "validationStatus": "sekunder-slide-kuliah",
+   "readLevel": "dokumen-sebagian+snippet",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Tabel 6 S17 (9 kelas lain) tidak terbaca. Slide kuliah bukan sumber primer.",
+   "applicability": "Penjelasan konsep; bukan diagnosis."
+  },
+  {
+   "id": "KB-SOIL-005",
+   "category": "Soil",
+   "plants": [],
+   "title": "Ketelitian alat pH lapangan",
+   "content": "S17 menyebut pH di lapangan dapat diukur dengan pH Truogh, elektroda, pH stick atau lakmus, dengan ketelitian bervariasi 0,5-1,0 unit.",
+   "recommendation": "Form pH wajib menyimpan alat ukur. Dengan alat strip/lakmus, hasil dilabeli perkiraan kasar (±0,5-1,0) dan tidak dipakai memicu kapur atau sulfur; sarankan ukur ulang atau uji lab.",
+   "sourceIds": [
+    "S17"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "dokumen-resmi-sebagian",
+   "readLevel": "dokumen-sebagian",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Ketelitian alat tertentu tidak dirinci. Teks tentang survei profesional.",
+   "applicability": "Semua pencatatan pH."
+  },
+  {
+   "id": "KB-SOIL-006",
+   "category": "Soil",
+   "plants": [],
+   "title": "Drainase, permeabilitas, kedalaman efektif, padas, erosi: kelas pengamatan",
+   "content": "S17: drainase 7 kelas dari sangat terhambat (air bebas lama di/dekat permukaan, warna glei) sampai cepat (air meresap cepat, tanah kasar/berbatu). Tanah dengan warna homogen tanpa bercak karatan menandai drainase lebih baik; glei/karatan pada lapisan atas menandai drainase terhambat. Permeabilitas: <0,2; 0,2-0,6; 0,6-6; >6 cm/jam. Kedalaman efektif = kedalaman yang masih ditembus akar, dibatasi batu keras, padas atau lapisan lain; padas termasuk plough pan (padas tapak bajak). Erosi: lembar, alur (hilang oleh pengolahan), parit. Pengamatan jangan saat hujan.",
+   "recommendation": "Formulir tanah: pilihan kualitatif (genangan lama, warna abu-abu/karatan, air meresap cepat/lambat, ada lapisan keras, jejak alur erosi). Angka cm/jam hanya sebagai catatan referensi; tidak ada uji infiltrasi rumah di sumber.",
+   "sourceIds": [
+    "S17"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "dokumen-resmi-sebagian",
+   "readLevel": "dokumen-sebagian",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Ditulis untuk survei tanah, bukan pekarangan. Uji sederhana pekarangan tidak ada di hlm 1-64.",
+   "applicability": "Pengamatan kualitatif."
+  },
+  {
+   "id": "KB-SOIL-007",
+   "category": "Soil",
+   "plants": [],
+   "title": "Contoh tanah komposit untuk analisis kesuburan",
+   "content": "S17: contoh komposit untuk analisis status kesuburan = campuran anak contoh lapisan atas (tanpa lapisan organik); kedalaman 0-20 cm dari 10-15 titik dalam radius 50 m, dicampur rata, ±1 kg; ditujukan lahan potensial berlereng <25%.",
+   "recommendation": "Panduan pengambilan contoh: banyak titik, 0-20 cm, buang serasah, aduk, ±1 kg. Radius 50 m adalah skala survei; pekarangan kecil: informasi belum cukup, tampilkan sebagai acuan umum dan sarankan menanyakan laboratorium tujuan.",
+   "sourceIds": [
+    "S17"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "dokumen-resmi-sebagian",
+   "readLevel": "dokumen-sebagian",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Skala survei lahan; belum ada aturan untuk pot/raised bed.",
+   "applicability": "Pengambilan contoh uji lab."
+  },
+  {
+   "id": "KB-SOIL-008",
+   "category": "Soil",
+   "plants": [],
+   "title": "Aturan kapur, dolomit, sulfur: tidak ada aturan universal yang bersumber",
+   "content": "Satu sumber (UPR) menyebut metode Kamprath: dosis kapur setara 1,0-1,5 kali Al dapat ditukar (Al-dd) atau lebih tergantung tanah dan tanaman, untuk tanah mineral masam dan tanah sulfat masam. Juknis sayuran S31 memberi dosis dolomit/kalsit per komoditas (lihat KB-FERT-104), tanpa uji Al-dd. Tidak ditemukan sumber untuk sulfur dan untuk pot/raised bed.",
+   "recommendation": "Kalkulator kapur dibuka hanya untuk komoditas di S31 dan pH terukur lab/alat andal; sulfur dan pembenah pH lain: 'informasi belum cukup'. Metode Al-dd tidak dipakai (butuh data Al-dd lab, tanah masam mineral).",
+   "sourceIds": [
+    "S60",
+    "S31",
+    "S17"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "rendah",
+   "validationStatus": "sekunder+dokumen-penuh-regional",
+   "readLevel": "snippet+dokumen-penuh",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Kamprath dari studi tanah sulfat masam/jagung. S18 (tabel dan aturan kapur) tidak terbaca.",
+   "applicability": "Gerbang keputusan kalkulator."
+  }
+ ]
+}

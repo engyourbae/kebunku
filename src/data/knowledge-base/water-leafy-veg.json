@@ -1,0 +1,48 @@
+{
+ "entries": [
+  {
+   "id": "KB-WATER-101",
+   "category": "Water",
+   "plants": [
+    "bayam"
+   ],
+   "title": "Kebutuhan air bayam: 4 dan 8 L/m²/hari (juknis)",
+   "content": "Tanaman muda (sampai 1 minggu setelah tanam) membutuhkan air 4 L/m²/hari, menjelang dewasa ±8 L/m²/hari. Benih yang baru ditabur disiram pagi dan sore kecuali hujan. (1 L/m² setara tinggi air 1 mm.)",
+   "recommendation": "Boleh sebagai acuan kebutuhan maksimum bedengan terbuka; kurangi dengan hujan dan kelembapan terukur. Bukan jadwal tetap, bukan untuk pot.",
+   "sourceIds": [
+    "S31"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "rendah",
+   "validationStatus": "dokumen-penuh-dibaca-konteks-terbatas",
+   "readLevel": "dokumen-penuh",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Satu juknis; tanpa dasar ET/cuaca/jenis tanah; angka mungkin kebutuhan total, tidak dipisah dari hujan.",
+   "applicability": "Bedengan terbuka dataran rendah."
+  },
+  {
+   "id": "KB-WATER-102",
+   "category": "Water",
+   "plants": [
+    "kangkung",
+    "sawi",
+    "selada",
+    "seledri",
+    "pakcoy"
+   ],
+   "title": "Pedoman air kualitatif per komoditas (juknis)",
+   "content": "Kangkung darat terhambat tumbuh bila kekurangan air; siram 2 kali sehari pagi dan sore terutama kemarau; kangkung air perlu air cukup. Selada: siram tiap hari sampai tumbuh normal, lalu sesuai kebutuhan. Seledri: awal 2 kali sehari, lalu 2-3 kali per minggu tergantung cuaca; tanah jangan becek, tergenang, atau terlalu kering. Pakchoi: siram teratur saat kemarau; perlu aerasi baik (tak tergenang). Caisin: disesuaikan kebutuhan, rutin di kemarau atau lahan sulit air.",
+   "recommendation": "Dipakai sebagai frekuensi referensi saat kemarau tanpa hujan; keputusan harian tetap dari pengecekan kelembapan media dan hujan (bukan kalender). Pot dan volume per tanaman: informasi belum cukup.",
+   "sourceIds": [
+    "S31"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "dokumen-penuh-dibaca",
+   "readLevel": "dokumen-penuh",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Tanpa volume, tanpa uji kelembapan, tanpa fase untuk sebagian besar komoditas.",
+   "applicability": "Lahan terbuka dataran rendah."
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "entries": [
+  {
+   "id": "KB-NUT-101",
+   "category": "Chemical fertilizer",
+   "plants": [],
+   "title": "Kunci diagnosis defisiensi berdasarkan posisi daun",
+   "content": "Panduan World Vegetable Center: tentukan posisi gejala (daun tua, daun muda, seluruh tanaman), ada klorosis, ada nekrosis di tepi, warna dan bentuk; cek pH tanah. Pembacaan kunci (tabel rusak): P = bintik ungu di daun tua; K = bintik kuning dengan nekrosis tepi di daun tua; Mg = bintik kuning di daun tua; N = daun dan tulang daun menguning (kunci menulis semua daun); Fe/Mn = kuning di antara tulang daun pada daun muda; Ca/S = daun muda menguning; B/Zn/Cu/Mo = bentuk daun muda rusak.",
+   "recommendation": "UI diagnosis nutrisi: tanya posisi daun, pola kuning, nekrosis tepi, pH; hasilkan 'kemungkinan' berlapis, minimal dua observasi, tanpa dosis. Tabel sumber perlu dicek dari berkas asli.",
+   "sourceIds": [
+    "S51"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "rendah",
+   "validationStatus": "snippet-tabel-rusak",
+   "readLevel": "snippet",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Kolom tabel tertukar saat ekstraksi, terutama Ca vs S vs N; dibaca ulang. Gejala di sumber untuk jagung sebagai indikator.",
+   "applicability": "Dugaan, bukan diagnosis."
+  },
+  {
+   "id": "KB-NUT-102",
+   "category": "Chemical fertilizer",
+   "plants": [],
+   "title": "Nitrogen: kurang dan berlebih; menguning belum tentu kurang N",
+   "content": "Slide kuliah Unmul: kekurangan N membuat tanaman kerdil, daun kekuningan, daun bawah menguning-kering-rontok, hasil turun; kelebihan N membuat vegetatif subur, daun hijau gelap tebal, batang lemah mudah roboh, dan panen/berbunga tertunda bila tak diimbangi P/K. Menguning saja dapat berasal dari penyebab lain, salah satunya drainase buruk.",
+   "recommendation": "Pertanyaan pembeda sebelum saran N: drainase/genangan, pH, hama akar. Tanpa dosis; jangan tambah N bila tanda kelebihan N.",
+   "sourceIds": [
+    "S52",
+    "S54"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "rendah",
+   "validationStatus": "sekunder-slide-kuliah",
+   "readLevel": "snippet",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Slide kuliah; kutipan terpotong. Kangkung kontrol aquades: kerdil, hijau kekuningan, bercak.",
+   "applicability": "Pendukung diagnosis."
+  },
+  {
+   "id": "KB-NUT-103",
+   "category": "Chemical fertilizer",
+   "plants": [],
+   "title": "Besi: gejala sering akibat tanah berkapur/alkalis",
+   "content": "Jurnal Untirta: defisiensi Fe sesungguhnya jarang; gejala klorosis antar tulang daun pada daun muda umumnya karena ketidakseimbangan Fe dengan kapur di tanah berkapur/alkalis.",
+   "recommendation": "Jika daun muda kuning antartulang: periksa pH dan kapur sebelum tambah pupuk besi. Tanpa dosis mikro.",
+   "sourceIds": [
+    "S53"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "rendah",
+   "validationStatus": "sekunder",
+   "readLevel": "snippet",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Data tomat; potongan.",
+   "applicability": "Pendukung diagnosis."
+  },
+  {
+   "id": "KB-NUT-104",
+   "category": "Safety",
+   "plants": [
+    "kangkung"
+   ],
+   "title": "Butir pupuk jangan mengenai daun",
+   "content": "S31 (kangkung): pupuk susulan ditebar dan butir pupuk jangan sampai mengenai daun karena dapat menyebabkan daun layu; lahan dikeringkan 4-5 hari dulu pada kangkung air sebelum susulan.",
+   "recommendation": "Praktik aplikasi: tabur larikan di samping barisan, jauhkan dari daun; ingatkan pada kalkulator.",
+   "sourceIds": [
+    "S31"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "dokumen-penuh",
+   "readLevel": "dokumen-penuh",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Berlaku kangkung; pada komoditas lain mirip tetapi tidak disebut.",
+   "applicability": "Aplikasi pupuk butiran."
+  },
+  {
+   "id": "KB-NUT-105",
+   "category": "Soil",
+   "plants": [],
+   "title": "Kategori kenampakan tanaman untuk formulir pengamatan",
+   "content": "Formulir S17 mencatat kenampakan tanaman: merana, sedang, baik, kena penyakit/hama, layu, kekurangan hara, gejala keracunan.",
+   "recommendation": "Dipakai sebagai pilihan catatan pengamatan; label 'kekurangan hara/keracunan' = dugaan pengguna, bukan diagnosis.",
+   "sourceIds": [
+    "S17"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "dokumen-resmi-sebagian",
+   "readLevel": "dokumen-sebagian",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Untuk survei lahan.",
+   "applicability": "Formulir pengamatan."
+  }
+ ]
+}

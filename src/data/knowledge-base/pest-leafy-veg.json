@@ -1,0 +1,115 @@
+{
+ "entries": [
+  {
+   "id": "KB-PEST-101",
+   "category": "Pest",
+   "plants": [
+    "sawi",
+    "pakcoy"
+   ],
+   "title": "Hama sawi/pakcoy/caisin",
+   "content": "Juknis S31: OPT utama caisin adalah ulat daun kubis Plutella xylostella; pencegahan lewat sanitasi lahan dan drainase; pengendalian dengan parasitoid Diadegma semiclausum, pestisida nabati, biopestisida atau kimia. Studi lain mendaftar Plutella, Crocidolomia, Spodoptera litura, Agrotis, penggorok daun, kumbang Phyllotreta vittata (pada sawi; tidak ditemukan pada bayam/kangkung dalam studi itu), dan kutu daun Myzus persicae.",
+   "recommendation": "Diagnosis menanyakan: lubang daun/ulat/kumbang kecil melompat/kutu. Urutan: sanitasi dan pengamatan, pungut manual, baru opsi lain (KB-PEST-105). Tanpa ambang kerusakan.",
+   "sourceIds": [
+    "S31",
+    "S55",
+    "S56",
+    "S57"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "dokumen-penuh+snippet",
+   "readLevel": "dokumen-penuh+snippet",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Gejala visual rinci per hama belum ada; persentase kerusakan di studi bukan ambang.",
+   "applicability": "Brassica daun."
+  },
+  {
+   "id": "KB-PEST-102",
+   "category": "Disease",
+   "plants": [
+    "sawi",
+    "pakcoy"
+   ],
+   "title": "Penyakit penting Brassica (belum spesifik sawi daun)",
+   "content": "Daftar isi monografi Kementan tentang kubis mencantumkan akar gada, busuk basah, dan busuk hitam; abstrak pakcoy menyebut akar gada dan busuk hitam sebagai yang paling serius dan mosaik lobak ditularkan kutu daun.",
+   "recommendation": "Dimuat sebagai 'kemungkinan, perlu verifikasi'. Gejala, pencegahan dan tindakan: informasi belum cukup.",
+   "sourceIds": [
+    "S59",
+    "S57"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "rendah",
+   "validationStatus": "snippet",
+   "readLevel": "snippet",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Monografi hanya daftar isi; pakcoy dari abstrak.",
+   "applicability": "Daftar dugaan."
+  },
+  {
+   "id": "KB-PEST-103",
+   "category": "Pest",
+   "plants": [
+    "bayam"
+   ],
+   "title": "Hama dan penyakit bayam",
+   "content": "S31: hama ulat daun, kutu daun, penggorok daun, belalang. Penyakit: rebah kecambah (Rhizoctonia solani) dan karat putih (Albugo sp.). Bayam cabut jarang terserang penyakit tular tanah bila kesuburan dan air terjaga.",
+   "recommendation": "Daftar kemungkinan dengan pertanyaan gejala; tanpa saran kimia otomatis.",
+   "sourceIds": [
+    "S31"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "dokumen-penuh",
+   "readLevel": "dokumen-penuh",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Tanpa gejala visual, tanpa ambang.",
+   "applicability": "Bayam."
+  },
+  {
+   "id": "KB-PEST-104",
+   "category": "Pest",
+   "plants": [
+    "kangkung"
+   ],
+   "title": "Hama dan karat putih kangkung",
+   "content": "S31 dan leaflet Kementan 2021: ulat grayak Spodoptera litura, kutu daun Myzus persicae dan Aphis gossypii; karat putih Albugo ipomoeae-reptans dengan pustul putih di sisi bawah daun. Penyemprotan hanya bila perlu.",
+   "recommendation": "Diagnosis 'bintik putih timbul di bawah daun' → kemungkinan karat putih, tanda pengamatan bukan kepastian.",
+   "sourceIds": [
+    "S31",
+    "S58"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "dokumen-penuh+snippet",
+   "readLevel": "dokumen-penuh+snippet",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Cara penanganan tanpa pestisida belum ada di sumber.",
+   "applicability": "Kangkung."
+  },
+  {
+   "id": "KB-PEST-105",
+   "category": "IPM",
+   "plants": [
+    "selada",
+    "bawang daun",
+    "seledri"
+   ],
+   "title": "Selada, bawang daun, seledri; kebijakan pengendalian",
+   "content": "S31: selada diserang ulat daun, belalang, dan nyamuk kecil saat lembab; pengendalian mekanik dengan pungut tangan, pestisida hanya jika terpaksa. Bawang daun: Spodoptera exigua, Agrotis, Thrips tabaci, bercak ungu Alternaria porri, embun bulu/busuk daun Peronospora destructor, busuk leher batang Botrytis, antraknosa Colletotrichum; rotasi dengan non-Liliaceae. Seledri: tidak ada OPT spesifik. Semua komoditas: sanitasi, drainase; bila perlu pilih pestisida biologi/nabati/piretroid yang mudah terurai dengan jenis, dosis, volume, cara, interval dan waktu yang benar.",
+   "recommendation": "Kebijakan: tanpa resep racikan. Dosis simplisia nabati (S57) tidak dipakai; monografi S12 belum dibaca. Produk mengikuti label terdaftar; piretroid disebut sumber, jangan dipromosikan otomatis.",
+   "sourceIds": [
+    "S31",
+    "S57",
+    "S12"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "dokumen-penuh",
+   "readLevel": "dokumen-penuh",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Seledri: informasi belum cukup. Resep nabati: tidak ada yang dibaca penuh.",
+   "applicability": "Kebijakan modul PHT."
+  }
+ ]
+}

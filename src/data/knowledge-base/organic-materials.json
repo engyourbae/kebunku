@@ -1,0 +1,142 @@
+{
+ "entries": [
+  {
+   "id": "KB-ORG-001",
+   "category": "Organic fertilizer",
+   "plants": [],
+   "title": "Kotoran ternak: olah dahulu sebelum dipakai",
+   "content": "Leaflet Kementan menyatakan petani sering memakai kotoran ternak tanpa pengolahan (hanya dikeringkan dekat kandang) dan sebaiknya diolah dulu sebelum diaplikasikan. Kajian pustaka: pupuk kandang sapi C/N tinggi (>40) harus dikomposkan; pupuk kandang yang baik C/N <20 sehingga kambing lebih baik dikomposkan; ayam broiler sering bercampur sekam alas. Kadar hara dilaporkan bervariasi antar studi. Juknis S31 memakai kotoran ayam yang sudah difermentasi untuk sayuran daun.",
+   "recommendation": "Katalog bahan: kotoran segar ditandai 'komposkan/fermentasi dulu'. Aplikasi tidak menyimpulkan N/P/K dari jenis kotoran. Dosis untuk sayuran daun hanya dari KB-FERT-103.",
+   "sourceIds": [
+    "S44",
+    "S45",
+    "S46",
+    "S31"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "sedang",
+   "validationStatus": "sekunder",
+   "readLevel": "snippet+dokumen-penuh",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Suhu/waktu pematian patogen tidak diverifikasi. Angka hara antar studi berbeda (mis. N 1,38-1,41% kambing).",
+   "applicability": "Pekarangan sayuran."
+  },
+  {
+   "id": "KB-ORG-002",
+   "category": "Organic fertilizer",
+   "plants": [],
+   "title": "Ampas kopi: komposisi bervariasi; bukan pupuk lengkap",
+   "content": "Studi melaporkan N 0,78% (C/N 18,02), N 1,69-2,28%, pH 5,6-6,35, dan satu studi N total 2,75% dengan C/N 10,14. Pada studi kompos, formulasi 25% ampas kopi + 75% pupuk kandang sapi memberi kualitas terbaik di antara tiga formulasi. Pada vermikompos, makin banyak limbah kopi makin rendah pH media dan makin lambat C/N turun. Klaim populer (kafein mengusir hama, menurunkan pH tanah) tidak didukung sumber yang dibaca.",
+   "recommendation": "Perlakukan sebagai komponen kompos, tidak sebagai pupuk tunggal. Tanpa dosis aplikasi langsung. Peringatan: efek ke pH tanah tidak terbukti di sumber; jangan berlebihan.",
+   "sourceIds": [
+    "S35",
+    "S36",
+    "S37",
+    "S62"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "rendah",
+   "validationStatus": "sekunder-studi-beragam",
+   "readLevel": "snippet",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Angka lintas studi tidak seragam (varietas, pengolahan). Tidak ada uji langsung di sayuran daun. Proporsi 25:75 temuan satu studi, bukan resep.",
+   "applicability": "Bahan kompos."
+  },
+  {
+   "id": "KB-ORG-003",
+   "category": "Organic fertilizer",
+   "plants": [],
+   "title": "Abu kayu dan abu sekam: basa dan komposisi tidak seragam",
+   "content": "Abu adalah sisa pembakaran biomassa dengan K, Mg, Ca, P dan mikro yang bervariasi menurut bahannya. Abu serasah tebu: pH H2O 10,1 dan K tersedia sangat tinggi. Abu sekam padi dikutip pH >7,6 dengan N 1%, P 0,2%, K 0,58%; pemberian berlebih dapat menaikkan pH berlebihan, mengganggu keseimbangan hara atau meracuni. Pada pot Inceptisol, campuran pukan sapi + abu kayu atau sekam memengaruhi pH, K, Ca dan serapan sawi.",
+   "recommendation": "Tanpa dosis. [Aturan desain, bukan klaim sumber]: tampilkan peringatan 'basa, dapat menaikkan pH'; jangan sarankan bila pH belum terukur atau sudah netral-basa; hanya abu biomassa murni.",
+   "sourceIds": [
+    "S38",
+    "S39",
+    "S40"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "rendah",
+   "validationStatus": "sekunder-skripsi",
+   "readLevel": "snippet",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Skripsi/abstrak; bukan data lapangan pekarangan. Angka abu sekam dikutip.",
+   "applicability": "Pembenah/sumber K, kondisi tanah masam."
+  },
+  {
+   "id": "KB-ORG-004",
+   "category": "Organic fertilizer",
+   "plants": [],
+   "title": "Cangkang telur: sumber kalsium karbonat, efek pH tidak konsisten",
+   "content": "Cangkang telur dilaporkan ±95-97% kalsium karbonat. Studi pot Inceptisol: tepung cangkang telur hanya menaikkan P tersedia, sementara pukan ayam menaikkan pH dan C-organik. Studi cabai aluvial menyebut tepung cangkang telur dapat menggantikan kapur untuk menaikkan pH.",
+   "recommendation": "Perlakukan sebagai sumber Ca/pengganti kapur lemah bila pH terukur rendah, bentuk tepung. Bukan pupuk lengkap (N, P, K kecil). Tanpa dosis; efek cangkang utuh: informasi belum cukup.",
+   "sourceIds": [
+    "S41",
+    "S42",
+    "S43"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "rendah",
+   "validationStatus": "sekunder",
+   "readLevel": "snippet",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Dosis studi tidak diadopsi. Hasil antar studi berbeda.",
+   "applicability": "Pembenah Ca."
+  },
+  {
+   "id": "KB-ORG-005",
+   "category": "Organic fertilizer",
+   "plants": [],
+   "title": "Sekam padi dan arang sekam: untuk aerasi media, bukan hara",
+   "content": "Arang sekam dilaporkan ringan, kasar, aerasi tinggi, daya tahan air tinggi dan tidak perlu disterilkan karena patogen mati saat pembakaran. Pada sawi pagoda, media tanah memberi hasil terbaik dibanding arang sekam dan serbuk gergaji. Sekam mentah: C/N tidak ditemukan.",
+   "recommendation": "Arang sekam sebagai pembenah media pot/semai. Sekam mentah: 'informasi belum cukup'.",
+   "sourceIds": [
+    "S49"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "rendah",
+   "validationStatus": "sekunder",
+   "readLevel": "snippet",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Satu studi, potongan.",
+   "applicability": "Media tanam."
+  },
+  {
+   "id": "KB-ORG-006",
+   "category": "Compost",
+   "plants": [],
+   "title": "Serbuk gergaji: C/N sangat tinggi",
+   "content": "Tabel kutipan (Isroi 2008): kotoran ternak C/N 10-20, jerami padi 50-70, serbuk gergaji 500, sisa sayuran 11-27. Pengomposan serbuk gergaji memerlukan waktu lama dan tambahan sumber nitrogen; satu perlakuan serbuk kayu karet dengan kotoran ayam + EM mencapai C/N 19,94.",
+   "recommendation": "Hanya sebagai bahan kompos dengan sumber N. [Inferensi desain: C/N 500 berisiko menahan N tanaman bila langsung dicampur tanah; tidak ada sumber langsung.] Pemakaian mentah: informasi belum cukup.",
+   "sourceIds": [
+    "S47",
+    "S48"
+   ],
+   "evidenceType": "estimasi",
+   "confidence": "rendah",
+   "validationStatus": "sekunder",
+   "readLevel": "snippet",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Satu angka C/N dikutip. Jenis kayu mempengaruhi.",
+   "applicability": "Bahan kompos."
+  },
+  {
+   "id": "KB-ORG-007",
+   "category": "Compost",
+   "plants": [],
+   "title": "Vermikompos: hara bergantung pakan cacing",
+   "content": "Kascing dari kotoran sapi + pelepah sawit + limbah sayur: C-org 10,55%, N 1,07%, P 0,22%, K 0,3, pH 6,5, C/N 9,85. Dari serbuk gergaji + batang pisang + limbah sayur: C-org 10,92%, N 0,86%, P 0,16%, K 0,23%, pH 6,5, C/N 12,69. Limbah kopi tinggi menurunkan pH media dan memperlambat penurunan C/N.",
+   "recommendation": "Modul vermikompos mencatat pakan; tidak menampilkan nilai hara seragam atau setara NPK.",
+   "sourceIds": [
+    "S50",
+    "S37"
+   ],
+   "evidenceType": "sumber",
+   "confidence": "rendah",
+   "validationStatus": "sekunder",
+   "readLevel": "snippet",
+   "verifiedAt": "2026-11-29",
+   "limitations": "Angka dikutip dari studi lain. Prosedur, rasio cacing dan kematangan belum dibaca.",
+   "applicability": "Pencatatan batch."
+  }
+ ]
+}

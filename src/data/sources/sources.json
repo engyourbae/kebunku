@@ -1,0 +1,563 @@
+{
+ "_meta": {
+  "note": "Gabungan sources-sesi2 (S09-S30) + sources-sesi2b (S31-S62) + pembaruan status baca S17/S18. S01-S08 ada di dokumen Phase 1-2 yang tidak ada di unggahan: belum digabung. S31 mungkin duplikat S01-S08.",
+  "missingFromUpload": [
+   "S01",
+   "S02",
+   "S03",
+   "S04",
+   "S05",
+   "S06",
+   "S07",
+   "S08"
+  ]
+ },
+ "sources": [
+  {
+   "id": "S09",
+   "title": "SNI 19-7030-2004 Spesifikasi kompos dari sampah organik domestik (dikutip lewat jurnal sekunder)",
+   "institution": "BSN (via PMC9671718, Undip, Univ. Mercu Buana)",
+   "publishedAt": "2004",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671718/table/tab4",
+   "verifiedAt": "2026-11-29",
+   "note": "Dokumen asli BSN belum dibuka. Angka diambil dari tabel/kutipan jurnal.",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S10",
+   "title": "Kepmentan 261/KPTS/SR.310/M/4/2019 Persyaratan Teknis Minimal pupuk organik, hayati, pembenah tanah (dikutip lewat sekunder)",
+   "institution": "Kementan (via PMC9671718, UGM, BRMP Jateng)",
+   "publishedAt": "2019",
+   "url": "https://jateng.brmp.pertanian.go.id/storage/assets/uploads/file/uNFbMSG3pmfsVugiJRrpksjAQU8DqvImDDdDsCl0.pdf",
+   "verifiedAt": "2026-11-29",
+   "note": "Teks resmi belum dibaca; cakupan tiap angka (padat/cair) belum dipastikan.",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S11",
+   "title": "Permentan 01/2019 Pendaftaran pupuk organik, pupuk hayati, dan pembenah tanah",
+   "institution": "Kementan",
+   "publishedAt": "2019",
+   "url": "https://peraturan.go.id/files/bn5-2019.pdf",
+   "verifiedAt": "2026-11-29",
+   "note": "Hanya judul dan definisi yang terlihat.",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S12",
+   "title": "Suryaningsih & Hadisoeganda: Pestisida Botani untuk Mengendalikan Hama dan Penyakit pada Tanaman Sayuran (Monografi No. 26)",
+   "institution": "Balitsa / Kementan",
+   "publishedAt": "2004",
+   "url": "https://repository.pertanian.go.id/bitstreams/5fa6f3e0-d856-4251-b81f-53619774e817/download",
+   "verifiedAt": "2026-11-29",
+   "note": "Resep/dosis di dalamnya BELUM dibaca; jangan dipakai.",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S13",
+   "title": "Permentan 48/Permentan/OT.140/10/2009 tentang PHT (definisi dikutip jurnal)",
+   "institution": "Kementan (via core.ac.uk/download/296250443.pdf)",
+   "publishedAt": "2009",
+   "url": "https://core.ac.uk/download/296250443.pdf",
+   "verifiedAt": "2026-11-29",
+   "note": "Sekunder.",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S14",
+   "title": "Pengendalian OPT Hortikultura Ramah Lingkungan (artikel berkala)",
+   "institution": "Kementan (epublikasi.pertanian.go.id)",
+   "url": "https://epublikasi.pertanian.go.id/berkala/wap/article/download/153/125/533",
+   "verifiedAt": "2026-11-29",
+   "note": "Tahun belum dipastikan.",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S15",
+   "title": "Penyegaran Strategi Penerapan PHT Hortikultura (webinar)",
+   "institution": "Ditjen Hortikultura & Dept. Proteksi Tanaman IPB",
+   "publishedAt": "2021",
+   "url": "https://data.hortikultura.pertanian.go.id/webi/uploads/webinarfile/2021/312/Penyegaran_Strategi_Penerapan_PHT_Hortikultura.pdf",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S16",
+   "title": "Kementan intensifkan peningkatan komoditas hortikultura (berita memuat pernyataan Ditjen Hortikultura)",
+   "institution": "Corteva Indonesia (sekunder)",
+   "publishedAt": "2020-09-29",
+   "url": "https://www.corteva.com/id/berita/Kementan-intensifkan-peningkatan-komoditas-hortikultura.html",
+   "verifiedAt": "2026-11-29",
+   "note": "Sumber sekunder dari pihak swasta; confidence rendah.",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S17",
+   "title": "Pedoman Pengamatan Tanah di Lapangan",
+   "institution": "BBSDLP, Balitbangtan Kementan",
+   "publishedAt": "2017",
+   "url": "https://repository.pertanian.go.id/bitstreams/65418023-c6f2-489e-b461-b6a6333d548f/download",
+   "verifiedAt": "2026-11-29",
+   "note": "Hanya pointer; isi belum dibaca.",
+   "readLevel": "dokumen-sebagian",
+   "readLevelNote": "Teks terbaca hlm 1-64 dari ±133 hlm (batas keluaran alat baca). Tidak terbaca: Tabel 6 tekstur jari (hlm 78), struktur, konsistensi, Tabel 13 salinitas (hlm 109), rejim kelembaban."
+  },
+  {
+   "id": "S18",
+   "title": "Petunjuk Teknis Analisis Kimia Tanah, Tanaman, Air, dan Pupuk Edisi 2 (Eviati & Sulaeman)",
+   "institution": "Balai Penelitian Tanah",
+   "publishedAt": "2009",
+   "url": "https://kikp-pertanian.id/bpsitanahpupuk/uploaded_files/temporary/DigitalCollection/MGUzZGNkMTI3YTllYTVkNzY2MTIzYjc1ZWM4MTYzODBiNTdkMjAzNw==.pdf",
+   "verifiedAt": "2026-11-29",
+   "note": "Tahun 2009 dari kutipan jurnal lain.",
+   "readLevel": "snippet",
+   "readLevelNote": "TIDAK dibaca penuh: hanya kata pengantar dan kutipan tabel kriteria dari jurnal lain (S32-S34). Tabel asli di bagian lampiran belum diperoleh."
+  },
+  {
+   "id": "S19",
+   "title": "Permentan 73/Permentan/OT.140/7/2013 Pedoman Panen, Pascapanen, dan Pengelolaan Bangsal Pascapanen Hortikultura yang Baik",
+   "institution": "Kementan",
+   "publishedAt": "2013",
+   "url": "https://jdih.pertanian.go.id/jdih-ops/download/Permentan_73-2013_(fix)1.pdf",
+   "verifiedAt": "2026-11-29",
+   "note": "Isi per komoditas belum dibaca.",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S20",
+   "title": "Penanganan Pasca Panen Hasil Pekarangan (GHP)",
+   "institution": "Kementan (repository)",
+   "url": "https://repository.pertanian.go.id/bitstreams/7fa7d539-917f-4c48-bad4-ac3ad31fd8bd/download",
+   "verifiedAt": "2026-11-29",
+   "note": "Tahun belum dipastikan.",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S21",
+   "title": "Perancangan Penanganan Pascapanen Sayur Daun di Rumah Kemasan Sayuran Desa Ciaruteun Ilir",
+   "institution": "IPB University (repository)",
+   "url": "https://repository.ipb.ac.id/jspui/handle/123456789/114990",
+   "verifiedAt": "2026-11-29",
+   "note": "Studi tunggal pada kangkung, satu desa.",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S22",
+   "title": "Open-Meteo Terms of Use",
+   "institution": "Open-Meteo",
+   "url": "https://open-meteo.com/en/terms",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S23",
+   "title": "Knowledge Management: teknologi irigasi (efisiensi irigasi tetes, kapasitas lapang)",
+   "institution": "Bappenas KMC Pengairan",
+   "url": "https://kmc-pengairan.bappenas.go.id/knowledge-management/download/220",
+   "verifiedAt": "2026-11-29",
+   "note": "Bukan khusus pekarangan.",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S24",
+   "title": "Teknologi Hemat Air Komoditas Hortikultura (Sunusi dkk.)",
+   "institution": "Kementan (epublikasi, Pertanian Press)",
+   "url": "https://epublikasi.pertanian.go.id/pertanianpress/catalog/download/66/76/559?inline=1",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S25",
+   "title": "Penerapan irigasi tetes sayuran, Desa Oelami, TTU",
+   "institution": "Jurnal Para Dharma (Undhira Bali)",
+   "url": "https://jurnal.undhirabali.ac.id/index.php/para_dharma/article/view/565/496",
+   "verifiedAt": "2026-11-29",
+   "note": "Studi pengabdian satu lokasi, ±100 m2, memakai mulsa plastik juga.",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S26",
+   "title": "Kualitas kompos sludge biogas feses kerbau pada berbagai rasio C/N",
+   "institution": "Jurnal Ilmu Ternak, Unpad",
+   "url": "https://journals.unpad.ac.id/jurnalilmuternak/article/download/5118/2546",
+   "verifiedAt": "2026-11-29",
+   "note": "Memuat kutipan SNI N/P/K minimal dan rasio C:N 30:1 teoritis.",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S27",
+   "title": "Skripsi BAB 5: modifikasi aerasi pipa sirkulasi dan bioaktivator air cucian beras pada pengomposan 21 hari",
+   "institution": "UPN Veteran Jawa Timur (repository)",
+   "url": "https://repository.upnjatim.ac.id/43029/6/BAB%205.pdf",
+   "verifiedAt": "2026-11-29",
+   "note": "Skripsi, bukan jurnal terakreditasi; confidence rendah.",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S28",
+   "title": "Karakteristik bokashi limbah kangkung, bayam, kubis vs SNI 19-7030-2004",
+   "institution": "Agrotech, Univ. Darussalam Gontor / ULM",
+   "publishedAt": "2021-2022",
+   "url": "https://ejournal.unida.gontor.ac.id/index.php/agrotech/article/download/7224/10008/22537",
+   "verifiedAt": "2026-11-29",
+   "note": "Penelitian Mar-Mei 2021; tahun terbit belum dipastikan.",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S29",
+   "title": "Pengomposan sampah daun dengan MOL tetes tebu, sistem windrow (ciri fisik kompos matang)",
+   "institution": "Jurnal Teknologi Mercu Buana",
+   "url": "https://publikasi.mercubuana.ac.id/index.php/jtm/article/download/1191/1461",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S30",
+   "title": "Pengomposan sampah sayuran dengan variasi gula pasir, 14 hari",
+   "institution": "Presipitasi, Undip",
+   "url": "https://ejournal.undip.ac.id/index.php/presipitasi/article/download/22858/pdf",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "readLevelNote": "Diturunkan dari _meta sesi 2 (verificationLevel=snippet-pencarian); dokumen penuh tidak tercatat dibaca."
+  },
+  {
+   "id": "S31",
+   "title": "Petunjuk Teknis Budidaya Sayuran Dataran Rendah (bayam, caisin, kangkung, selada, pakchoi, bawang daun, seledri)",
+   "institution": "BPTP Riau, Balitbangtan Kementan",
+   "publishedAt": "2014",
+   "url": "https://repository.pertanian.go.id/bitstreams/58b20ed8-bf71-4893-94cb-fe8a131bde4c/download",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "dokumen-penuh",
+   "note": "36 hlm dibaca semua. Lahan terbuka dataran rendah 0-500 mdpl, dosis per hektar. Juknis regional, bukan jurnal; ada ketidakkonsistenan internal (lihat KB-FERT-105)."
+  },
+  {
+   "id": "S32",
+   "title": "Makalah seminar lahan suboptimal (BPTP Bengkulu) mengutip Eviati & Sulaeman 2009: kriteria pH, N, C-organik, P2O5, K2O",
+   "institution": "Univ. Sriwijaya (prosiding)",
+   "publishedAt": "",
+   "url": "https://conference.unsri.ac.id/index.php/lahansuboptimal/article/download/1268/633",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Tabel kriteria dikutip, bukan dokumen asli."
+  },
+  {
+   "id": "S33",
+   "title": "Lampiran skripsi mengutip Eviati et al. 2023 (edisi 3 Juknis Kimia Tanah): kriteria pH, N, P Olsen, K, C-organik",
+   "institution": "Instiper Yogyakarta (eprints)",
+   "publishedAt": "",
+   "url": "https://eprints.instiperjogja.ac.id/id/eprint/5122/23/DAFTAR%20PUSTAKA%20LAMPIRAN_23974..pdf",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Tabel dikutip."
+  },
+  {
+   "id": "S34",
+   "title": "Evaluasi kesuburan tanah mengutip Pusat Penelitian Tanah 1993 (Tabel pH tanah)",
+   "institution": "ULM, Agroekotek View",
+   "publishedAt": "",
+   "url": "https://ppjp.ulm.ac.id/journals/index.php/agv/article/download/2990/2529",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Tabel dikutip."
+  },
+  {
+   "id": "S35",
+   "title": "Skripsi BAB I: ampas kopi (SCGs) untuk cabai, memuat angka C/N dan hara dari studi lain",
+   "institution": "Univ. Airlangga (repository)",
+   "publishedAt": "2021",
+   "url": "https://repository.unair.ac.id/103130/4/BAB%20I%20PENDAHULUAN.pdf",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Tinjauan pustaka skripsi."
+  },
+  {
+   "id": "S36",
+   "title": "Pemanfaatan limbah ampas kopi dan pupuk kandang sapi terhadap kualitas kompos",
+   "institution": "Univ. Samudra, Jurnal Agrs",
+   "publishedAt": "2025-06-30",
+   "url": "https://ejurnalunsam.id/index.php/jagrs/article/view/12089",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Abstrak + potongan isi. Studi kompos, bukan uji tanaman."
+  },
+  {
+   "id": "S37",
+   "title": "Artikel vermikompos dengan limbah kopi (judul belum terverifikasi; nama berkas 'Reduksi Biologi ... 2002')",
+   "institution": "IPB (repository)",
+   "publishedAt": "2002?",
+   "url": "https://repository.ipb.ac.id/jspui/bitstream/123456789/29369/1/JuneMellawati_ReduksiBiologiDari2002_No2_2834.pdf",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Tahun dan judul dari nama berkas."
+  },
+  {
+   "id": "S38",
+   "title": "Skripsi: pengaruh jenis abu dan pupuk kandang sapi terhadap serapan K dan Ca oleh sawi",
+   "institution": "UGM",
+   "publishedAt": "2018",
+   "url": "https://etd.repository.ugm.ac.id/penelitian/detail/165276",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Abstrak."
+  },
+  {
+   "id": "S39",
+   "title": "Skripsi: pemberian abu serasah tebu pada tanah masam (pH abu, K tersedia)",
+   "institution": "UGM",
+   "publishedAt": "2025",
+   "url": "https://etd.repository.ugm.ac.id/penelitian/detail/265644",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Abstrak; tanaman tebu, rumah kaca."
+  },
+  {
+   "id": "S40",
+   "title": "Skripsi BAB I: abu sekam padi pada kacang tunggak (tinjauan pustaka)",
+   "institution": "UIN Sunan Gunung Djati",
+   "publishedAt": "",
+   "url": "https://digilib.uinsgd.ac.id/141427/5/5_bab1.pdf",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Tinjauan pustaka, angka dikutip dari peneliti lain."
+  },
+  {
+   "id": "S41",
+   "title": "Skripsi BAB I: tepung cangkang telur ayam dan POC paitan pada terung",
+   "institution": "UIN Sunan Gunung Djati",
+   "publishedAt": "",
+   "url": "https://digilib.uinsgd.ac.id/137667/5/5_bab1.pdf",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Tinjauan pustaka."
+  },
+  {
+   "id": "S42",
+   "title": "Pengaruh tepung cangkang telur dan pupuk kandang ayam terhadap pH, P dan Ca tanah Inseptisol dan jagung",
+   "institution": "Jurnal (neliti.com 108245)",
+   "publishedAt": "",
+   "url": "https://media.neliti.com/media/publications/108245-ID-none.pdf",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Pot, jagung, Inseptisol; asal jurnal tidak terlihat."
+  },
+  {
+   "id": "S43",
+   "title": "Pemanfaatan tepung cangkang telur sebagai pengganti kapur pada cabai merah di tanah aluvial",
+   "institution": "Jurnal (neliti.com 191097)",
+   "publishedAt": "",
+   "url": "https://media.neliti.com/media/publications/191097-ID-pemanfaatan-tepung-cangkang-telur-sebaga.pdf",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Abstrak; angka dosis sengaja tidak dipakai."
+  },
+  {
+   "id": "S44",
+   "title": "Leaflet pengolahan kotoran ternak menjadi pupuk organik",
+   "institution": "Kementan (repository.pertanian.go.id)",
+   "publishedAt": "",
+   "url": "https://repository.pertanian.go.id/bitstreams/daba3470-cbd9-41b1-9743-6a65ae5c178e/download",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Judul/tahun tidak terlihat di potongan."
+  },
+  {
+   "id": "S45",
+   "title": "Skripsi/tesis BAB I: pupuk kandang kambing, C/N dan hara",
+   "institution": "UMY",
+   "publishedAt": "",
+   "url": "https://etd.umy.ac.id/44474/4/Bab%20I.pdf",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Tinjauan pustaka."
+  },
+  {
+   "id": "S46",
+   "title": "BAB I: pupuk kandang ayam, sapi, domba pada rami",
+   "institution": "UIN Sunan Gunung Djati",
+   "publishedAt": "",
+   "url": "https://digilib.uinsgd.ac.id/74004/4/4_bab1.pdf",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Tinjauan pustaka."
+  },
+  {
+   "id": "S47",
+   "title": "Kompos serbuk gergaji + kotoran sapi/kambing + EM4 (tabel C/N bahan mengutip Isroi 2008)",
+   "institution": "Univ. Malahayati",
+   "publishedAt": "",
+   "url": "https://ejurnalmalahayati.ac.id/index.php/teknologi/article/download/94-101/854",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Angka C/N dikutip."
+  },
+  {
+   "id": "S48",
+   "title": "The utilization of industrial waste sawdust as compost (catatan AGRIS)",
+   "institution": "AGRIS FAO",
+   "publishedAt": "",
+   "url": "https://agris.fao.org/search/en/records/64775d4bbc82cd72160c4e6a",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Abstrak."
+  },
+  {
+   "id": "S49",
+   "title": "Media tanam (tanah, arang sekam, serbuk gergaji) dan POC sampah sayur pada sawi pagoda",
+   "institution": "UGM, Jurnal Bioteknologi Pertanian",
+   "publishedAt": "2021-2022",
+   "url": "https://journal.ugm.ac.id/jbp/article/download/73926/35240",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Potongan."
+  },
+  {
+   "id": "S50",
+   "title": "Hara makro vermikompos dari campuran daun sawit dan kotoran kambing",
+   "institution": "UIN Suska Riau (SNIPP)",
+   "publishedAt": "",
+   "url": "https://semnasfpp.uin-suska.ac.id/index.php/snipp/article/download/265/149/749",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Memuat kutipan angka kascing."
+  },
+  {
+   "id": "S51",
+   "title": "Nutrient Deficiency Diagnosis (terjemahan Indonesia)",
+   "institution": "World Vegetable Center",
+   "publishedAt": "",
+   "url": "https://worldveg.tind.io/record/65987/files/Nutrient%20Deficiency%20Diagnosis%20%28With%20IndonesianTranslation%29.pdf?version=1",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Tabel kunci rusak saat ekstraksi; kolom bisa tertukar."
+  },
+  {
+   "id": "S52",
+   "title": "Materi kuliah: kegunaan unsur hara dan gejala defisiensi",
+   "institution": "Univ. Mulawarman (repository)",
+   "publishedAt": "",
+   "url": "https://repository.unmul.ac.id/jspui/bitstream/123456789/42427/1/fungsiunsur.pdf",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Slide kuliah."
+  },
+  {
+   "id": "S53",
+   "title": "Kajian fisiologis tomat terhadap penambahan Fe dan N",
+   "institution": "Untirta, Agroekotek 10(2)",
+   "publishedAt": "2018",
+   "url": "https://jurnal.untirta.ac.id/index.php/jav/article/download/5810/4163",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Potongan."
+  },
+  {
+   "id": "S54",
+   "title": "Kandungan klorofil/gejala defisiensi hara (kangkung air dan jagung)",
+   "institution": "Univ. Mataram, Jurnal Biologi Tropis",
+   "publishedAt": "",
+   "url": "https://jurnalfkip.unram.ac.id/index.php/JBT/article/download/4478/2832/18621",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Potongan, media cocopeat."
+  },
+  {
+   "id": "S55",
+   "title": "Populasi dan intensitas serangan kumbang Phyllotreta vittata pada empat jenis sawi",
+   "institution": "Univ. Mataram, JIMA",
+   "publishedAt": "",
+   "url": "https://journal.unram.ac.id/index.php/jima/article/download/1215/457",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Potongan."
+  },
+  {
+   "id": "S56",
+   "title": "Studi kerusakan OPT sawi dan selada pada hidroponik",
+   "institution": "BRIN, Jurnal JPK 6(1)",
+   "publishedAt": "2022-03",
+   "url": "https://karya.brin.go.id/21412/1/1412-5005_6_1_2022-2.pdf",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Hidroponik; angka kerusakan bukan ambang."
+  },
+  {
+   "id": "S57",
+   "title": "Efektivitas simplisia pestisida nabati terhadap hama daun pakcoy",
+   "institution": "Univ. Wijaya Kusuma Surabaya, J. Applied Plant Technology",
+   "publishedAt": "2022",
+   "url": "https://journalng.uwks.ac.id/japt/article/download/31/31",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Abstrak. Dosis simplisia TIDAK diadopsi."
+  },
+  {
+   "id": "S58",
+   "title": "Leaflet budidaya kangkung (hama, penyakit karat putih)",
+   "institution": "Kementan (repository.pertanian.go.id)",
+   "publishedAt": "2021",
+   "url": "https://repository.pertanian.go.id/bitstreams/717d8212-93a8-403e-a545-6dfdcdaf240c/download",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Potongan."
+  },
+  {
+   "id": "S59",
+   "title": "Monografi hama dan penyakit penting kubis",
+   "institution": "Kementan (repository.pertanian.go.id)",
+   "publishedAt": "",
+   "url": "https://repository.pertanian.go.id/bitstreams/a883af30-2076-47f2-a697-f7b741487a54/download",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Hanya daftar isi terbaca."
+  },
+  {
+   "id": "S60",
+   "title": "Dolomit dan kotoran ayam pada tanah sulfat masam, jagung (metode Kamprath berbasis Al-dd)",
+   "institution": "Univ. Palangka Raya, Agroscientiae",
+   "publishedAt": "",
+   "url": "https://e-journal.upr.ac.id/index.php/Agp/article/download/147/153/299",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Tanah sulfat masam, jagung."
+  },
+  {
+   "id": "S61",
+   "title": "Materi kuliah morfologi dan sifat fisik tanah: tekstur dan uji jari",
+   "institution": "Fak. Kehutanan Unmul",
+   "publishedAt": "",
+   "url": "https://fahutan.unmul.ac.id/assets_dsn/upload/matkul/2526_-_GANJIL_04__MORFOLOGI_DAN_SIFAT_FISIK_TANAH.pdf",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Slide kuliah."
+  },
+  {
+   "id": "S62",
+   "title": "Pemanfaatan ampas kopi sebagai pupuk organik (pengabdian masyarakat)",
+   "institution": "UBP Karawang, Abdima",
+   "publishedAt": "",
+   "url": "https://journal.ubpkarawang.ac.id/index.php/AJPM/en/article/download/3908/2661/8758",
+   "verifiedAt": "2026-11-29",
+   "readLevel": "snippet",
+   "note": "Angka dikutip dari peneliti lain."
+  }
+ ]
+}
