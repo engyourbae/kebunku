@@ -1,16 +1,19 @@
 # Kebunku
 
-PWA kebun sayuran daun (Vite + React + TypeScript + Tailwind). Repo: `engyourbae/kebunku`. Base `/kebunku/`, HashRouter (admin: `/#/admin`).
+PWA kebun sayuran daun (Vite + React + TypeScript + Tailwind + Firebase). Repo: `engyourbae/kebunku`. Base `/kebunku/`, HashRouter. Admin: `/#admin` (dinormalkan ke `/#/admin`).
 
 ## Perintah
 ```
-cp .env.example .env.local   # isi konfigurasi Firebase
+cp .env.example .env.local   # isi konfigurasi Firebase (lihat docs/AUTH-DAN-RULES.md)
 npm install
-npm run dev | typecheck | test | build
+npm run dev
+npm run lint | typecheck | test | build
+npm run test:rules           # tes Firestore Rules; butuh Java dan koneksi ke storage.googleapis.com
 ```
 
-## Status (tahap scaffold)
-Sudah dijalankan di sesi 3: `tsc --noEmit`, `vitest` (20 tes), `vite build`, `vite preview` (cek path `/kebunku/`), build ketat env gagal bila env kosong.
-Belum: login/daftar, IndexedDB `kb-{uid}`, catatan kebun, Firestore Rules diuji di Emulator, workflow Actions dijalankan di GitHub, pengujian di browser/perangkat nyata, `npm audit` (tidak selesai di sandbox).
+## Status
+Dijalankan (sandbox): lint, typecheck, 52 tes vitest (termasuk gerbang kalkulator, username/password, render halaman), build.
+**Belum pernah dijalankan:** tes Firestore Rules (emulator tidak bisa diunduh di sandbox), login/daftar/admin terhadap Firebase asli, uji di browser/perangkat, workflow Actions versi terbaru.
+Belum dibuat: fitur kebun (Phase 6+), offline/sinkronisasi, dashboard admin lengkap (suspend/aktifkan/audit log), logo final, dark mode.
 
-Lihat `docs/SCAFFOLD-NOTES.md` untuk catatan penggabungan data dan aturan gerbang kalkulator.
+Dokumen: `docs/SCAFFOLD-NOTES.md` (data & kalkulator), `docs/AUTH-DAN-RULES.md` (autentikasi, Rules, bootstrap admin, risiko).

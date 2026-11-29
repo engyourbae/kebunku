@@ -1,8 +1,126 @@
 rules_version = '2';
-// DEFAULT-DENY. BELUM DIUJI dengan Firebase Emulator.
-// Draf aturan Phase 2 ada di firestore.rules.draft (tidak dideploy).
+// STATUS: ditulis di sesi 4, BELUM DIUJI di Firestore Emulator (emulator tidak bisa diunduh di sandbox).
+// Jalankan `npm run test:rules` di komputer Anda (butuh Java) sebelum deploy.
+// Prinsip: default-deny; hanya koleksi di bawah ini yang terbuka, dengan batas field yang ketat.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // ---------- fungsi bantu ----------
+    function signedIn() { return request.auth != null; }
+    function provider() { return request.auth.token.firebase.sign_in_provider; }
+    function isPasswordUser() { return signedIn() && provider() == 'password'; }
+
+    // Admin = login Google DAN UID ada di adminUids (diisi manual lewat Console).
+    function isAdmin() {
+      return signedIn() && provider() == 'google.com'
+        && exists(/databases/$(database)/documents/adminUids/$(request.auth.uid));
+    }
+
+    // Status diverifikasi dari dokumen users pada SETIAP akses (1 baca tambahan per permintaan).
+    function isApproved(uid) {
+      return isPasswordUser() && request.auth.uid == uid
+        && exists(/databases/$(database)/documents/users/$(uid))
+        && get(/databases/$(database)/documents/users/$(uid)).data.status == 'approved';
+    }
+
+    function validStatus(s) { return s in ['pending', 'approved', 'rejected', 'suspended']; }
+
+    // Daftar harus sama dengan RESERVED di src/lib/auth/username.ts.
+    function reservedName(n) {
+      return n in ['admin', 'administrator', 'root', 'system', 'sistem', 'support', 'help', 'kebunku', 'null',
+                   'undefined', 'moderator', 'staff', 'owner', 'superuser', 'official', 'api', 'www',
+                   'security', 'noreply', 'anonymous']
+        || n.matches('^(admin|system).*');
+    }
+    function validUsernameKey(n) {
+      return n is string && n.matches('^[a-z][a-z0-9_.]{2,19}$') && !n.matches('.*[._]$')
+        && !n.matches('.*[._]{2}.*') && !reservedName(n);
+    }
+
+    // ---------- adminUids: hanya boleh dibaca pemilik UID; tidak bisa ditulis dari klien ----------
+    match /adminUids/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // ---------- users/{uid}: profil + status persetujuan ----------
+    match /users/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+
+      // Pendaftaran: harus 'pending' dan harus dibuat bersamaan dengan usernames/{normalized} (batch).
+      allow create: if isPasswordUser() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['username', 'usernameNormalized', 'status', 'createdAt', 'updatedAt', 'version'])
+        && request.resource.data.keys().hasAll(['username', 'usernameNormalized', 'status', 'createdAt', 'updatedAt', 'version'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.username is string
+        && request.resource.data.username.size() >= 3 && request.resource.data.username.size() <= 20
+        && validUsernameKey(request.resource.data.usernameNormalized)
+        && request.resource.data.usernameNormalized == request.resource.data.username.lower()
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.version == 1
+        && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.usernameNormalized)).data.uid == uid;
+
+      // Hanya admin yang boleh mengubah status; field lain tidak boleh berubah.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt', 'statusChangedBy'])
+        && validStatus(request.resource.data.status)
+        && request.resource.data.statusChangedBy == request.auth.uid
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if false;
+    }
+
+    // ---------- usernames/{normalized}: pencadangan nama, create-only ----------
+    match /usernames/{name} {
+      allow get: if isAdmin();
+      allow list: if false;
+      allow create: if isPasswordUser()
+        && validUsernameKey(name)
+        && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.usernameNormalized == name;
+      allow update, delete: if false;
+    }
+
+    // ---------- adminLogs: hanya admin; append-only ----------
+    match /adminLogs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['adminUid', 'action', 'targetUid', 'toStatus', 'createdAt'])
+        && request.resource.data.keys().hasAll(['adminUid', 'action', 'targetUid', 'toStatus', 'createdAt'])
+        && request.resource.data.adminUid == request.auth.uid
+        && request.resource.data.action in ['approve', 'reject', 'suspend', 'reactivate']
+        && request.resource.data.targetUid is string && request.resource.data.targetUid.size() > 0
+        && validStatus(request.resource.data.toStatus)
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // ---------- users/{uid}/gardens: CONTOH pola data milik pengguna (koleksi lain menyusul di Phase 6) ----------
+    function validGarden(uid) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['ownerUid', 'name', 'areaM2', 'notes', 'createdAt', 'updatedAt', 'version'])
+        && d.keys().hasAll(['ownerUid', 'name', 'createdAt', 'updatedAt', 'version'])
+        && d.ownerUid == uid
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 100
+        && (!('areaM2' in d) || (d.areaM2 is number && d.areaM2 > 0 && d.areaM2 <= 100000))
+        && (!('notes' in d) || (d.notes is string && d.notes.size() <= 1000))
+        && d.updatedAt == request.time
+        && d.version is int;
+    }
+    match /users/{uid}/gardens/{gardenId} {
+      allow read: if isApproved(uid);
+      allow create: if isApproved(uid) && validGarden(uid) && request.resource.data.createdAt == request.time;
+      allow update: if isApproved(uid) && validGarden(uid)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isApproved(uid);
+    }
+
+    // ---------- semua yang lain: tolak ----------
     match /{document=**} {
       allow read, write: if false;
     }

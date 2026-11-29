@@ -3,12 +3,17 @@ import { envStatus } from './lib/env';
 import Home from './pages/Home';
 import Knowledge from './pages/Knowledge';
 import Calculator from './pages/Calculator';
+import Account from './pages/Account';
 import Admin from './pages/Admin';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import { useAuth } from './lib/auth/AuthContext';
 
 const link = ({ isActive }: { isActive: boolean }) =>
   `px-3 py-2 rounded-md text-sm ${isActive ? 'bg-leaf-600 text-white' : 'text-leaf-800 hover:bg-leaf-100'}`;
 
 export default function App() {
+  const { state } = useAuth();
   return (
     <div className="min-h-screen">
       <header className="border-b border-leaf-100 bg-white">
@@ -17,6 +22,16 @@ export default function App() {
           <NavLink to="/" end className={link}>Beranda</NavLink>
           <NavLink to="/pengetahuan" className={link}>Pengetahuan</NavLink>
           <NavLink to="/kalkulator" className={link}>Kalkulator</NavLink>
+          <span className="ml-auto flex gap-1">
+            {state.kind === 'user' ? (
+              <NavLink to="/akun" className={link}>{state.username ?? 'Akun'}</NavLink>
+            ) : state.kind === 'signedOut' ? (
+              <>
+                <NavLink to="/masuk" className={link}>Masuk</NavLink>
+                <NavLink to="/daftar" className={link}>Daftar</NavLink>
+              </>
+            ) : null}
+          </span>
         </nav>
       </header>
       {!envStatus.ok && (
@@ -29,6 +44,9 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/pengetahuan" element={<Knowledge />} />
           <Route path="/kalkulator" element={<Calculator />} />
+          <Route path="/masuk" element={<Login />} />
+          <Route path="/daftar" element={<Register />} />
+          <Route path="/akun" element={<Account />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<p>Halaman tidak ditemukan.</p>} />
         </Routes>

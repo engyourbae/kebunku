@@ -25,3 +25,12 @@
 - `firestore.rules` = default-deny (belum diuji).
 - `firestore.rules.draft` = draf Phase 2 dengan asumsi di kepalanya; tidak dideploy.
 - `src/lib/firebase.ts` belum dipakai halaman mana pun, jadi belum pernah dieksekusi.
+
+## Rute admin
+`/#admin` dinormalkan ke `/#/admin` oleh `src/lib/route.ts` (diuji unit; perilaku di browser belum dicoba). Halaman admin masih placeholder tanpa otorisasi.
+
+## Kekurangan scaffold terhadap master prompt (belum dikerjakan)
+- ESLint belum dipasang; workflow belum punya langkah lint.
+- Belum ada: apple-touch-icon, meta Open Graph/Twitter/robots, halaman offline fallback, indikator update/offline, dark mode, bottom navigation, logo SVG final (ikon saat ini sementara).
+- Belum ada tes Firebase Emulator/Rules, tes integrasi, validasi PWA (Lighthouse), uji perangkat.
+- Penggantian nama di master prompt: "Nama Kebunku"→"Kebunku", "NAMA KEBUNKU"→"KEBUNKU", "nama-kebunku"→"kebunku", "NAMA-KEBUNKU"→"KEBUNKU".

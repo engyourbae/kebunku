@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "lint": "biome lint",
+    "test:rules": "cd tests/rules && npm ci && npx --yes firebase-tools@15 emulators:exec --only firestore --project demo-kebunku \"npx vitest run\""
   },
   "dependencies": {
     "firebase": "^13.4.0",
@@ -17,6 +19,7 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
