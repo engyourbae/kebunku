@@ -10,7 +10,7 @@ export type AuthState =
   | { kind: 'signedOut' }
   | { kind: 'user'; uid: string; username: string | null; status: AccountStatus | null }
   | { kind: 'google'; uid: string; name: string | null; isAdmin: boolean }
-  | { kind: 'error'; message: string };
+  | { kind: 'error'; message: string; uid?: string; isGoogle?: boolean };
 
 interface Ctx {
   state: AuthState;
@@ -36,8 +36,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (cancelled || registering.current) return;
       if (!user) return setState({ kind: 'signedOut' });
       setState({ kind: 'loading' });
+      const isGoogle = user.providerData.some((p) => p.providerId === 'google.com');
       try {
-        const isGoogle = user.providerData.some((p) => p.providerId === 'google.com');
         if (isGoogle) {
           const isAdmin = await svc.fetchIsAdmin(user.uid);
           if (!cancelled) setState({ kind: 'google', uid: user.uid, name: user.displayName, isAdmin });
@@ -47,7 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       } catch (e) {
         const code = typeof e === 'object' && e !== null && 'code' in e ? String((e as { code: unknown }).code) : 'tidak diketahui';
-        if (!cancelled) setState({ kind: 'error', message: `Gagal membaca status akun (${code}).` });
+        if (!cancelled) setState({ kind: 'error', message: `Gagal membaca status akun (${code}).`, uid: user.uid, isGoogle });
       }
     });
     return () => {
@@ -74,7 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       login: svc.loginUser,
       adminGoogle: svc.signInAdminWithGoogle,
       logout: async () => {
-        await svc.logout(state.kind === 'user' || state.kind === 'google' ? state.uid : null);
+        await svc.logout(state.kind === 'user' || state.kind === 'google' || (state.kind === 'error' && state.uid) ? (state.uid ?? null) : null);
       },
     }),
     [state, refresh],
