@@ -1,8 +1,15 @@
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import App from '../App';
 import { AuthProvider } from '../lib/auth/AuthContext';
+
+// Env dipaksa kosong lewat mock agar hasil tes sama di lokal dan di CI (di CI, secrets Firebase terisi).
+vi.mock('../lib/env', () => ({
+  REQUIRED_ENV: [],
+  validateEnv: () => ({ ok: false, missing: ['VITE_FIREBASE_API_KEY'] }),
+  envStatus: { ok: false, missing: ['VITE_FIREBASE_API_KEY'] },
+}));
 
 // Tanpa env Firebase (kondisi tes): halaman harus tampil, bukan crash, dan menjelaskan konfigurasi yang kurang.
 const render = (path: string) =>
