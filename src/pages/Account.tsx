@@ -10,7 +10,10 @@ export default function Account() {
     return (
       <div className="space-y-2">
         <p role="alert" className="rounded bg-stop-100 p-2 text-sm text-stop-700">{state.message}</p>
-        <button type="button" className="rounded border border-leaf-600 px-3 py-1 text-sm" onClick={refresh}>Coba lagi</button>
+        <div className="flex gap-2">
+          <button type="button" className="rounded border border-leaf-600 px-3 py-1 text-sm" onClick={refresh}>Coba lagi</button>
+          {state.uid && <button type="button" className="rounded border border-leaf-600 px-3 py-1 text-sm" onClick={() => void logout()}>Keluar</button>}
+        </div>
       </div>
     );
   }
