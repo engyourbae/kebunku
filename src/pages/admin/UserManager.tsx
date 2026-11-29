@@ -72,23 +72,25 @@ export default function UserManager({ adminUid, onChanged }: { adminUid: string;
     <section className="space-y-3" aria-labelledby="h-pengguna">
       <h2 id="h-pengguna" className="font-semibold">Pengguna</h2>
 
-      <form onSubmit={submit} className="flex gap-2" role="search">
-        <label className="flex-1 text-sm">
-          <span className="sr-only">Cari username (awalan)</span>
-          <input
-            type="search"
-            value={input}
-            maxLength={20}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Cari username (awalan)"
-            className="w-full rounded border border-leaf-600 bg-white px-2 py-1"
-          />
-        </label>
-        <button type="submit" className="rounded bg-leaf-600 px-3 py-1 text-sm text-white">Cari</button>
-        {term && (
-          <button type="button" onClick={() => { setInput(''); setTerm(''); }} className="rounded border border-leaf-600 px-3 py-1 text-sm">Hapus</button>
-        )}
-      </form>
+      <search>
+        <form onSubmit={submit} className="flex gap-2">
+          <label className="flex-1 text-sm">
+            <span className="sr-only">Cari username (awalan)</span>
+            <input
+              type="search"
+              value={input}
+              maxLength={20}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Cari username (awalan)"
+              className="w-full rounded border border-leaf-600 bg-white px-2 py-1"
+            />
+          </label>
+          <button type="submit" className="rounded bg-leaf-600 px-3 py-1 text-sm text-white">Cari</button>
+          {term && (
+            <button type="button" onClick={() => { setInput(''); setTerm(''); }} className="rounded border border-leaf-600 px-3 py-1 text-sm">Hapus</button>
+          )}
+        </form>
+      </search>
 
       {!term && (
         <div role="tablist" aria-label="Status akun" className="flex flex-wrap gap-1">
