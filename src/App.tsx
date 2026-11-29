@@ -12,6 +12,7 @@ import Home from './pages/Home';
 import Knowledge from './pages/Knowledge';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Sources from './pages/Sources';
 
 const link = ({ isActive }: { isActive: boolean }) =>
   `px-3 py-2 rounded-md text-sm ${isActive ? 'bg-leaf-600 text-white' : 'text-leaf-800 hover:bg-leaf-100'}`;
@@ -38,6 +39,7 @@ export default function App() {
             <NavLink to="/" end className={link}>Beranda</NavLink>
             <NavLink to="/pengetahuan" className={link}>Pengetahuan</NavLink>
             <NavLink to="/kalkulator" className={link}>Kalkulator</NavLink>
+            <NavLink to="/sumber" className={link}>Sumber</NavLink>
           </span>
           <span className="ml-auto flex items-center gap-1">
             <span className="hidden gap-1 md:flex">
@@ -65,6 +67,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/pengetahuan" element={<Knowledge />} />
           <Route path="/kalkulator" element={<Calculator />} />
+          <Route path="/sumber" element={<Sources />} />
           <Route path="/masuk" element={<Login />} />
           <Route path="/daftar" element={<Register />} />
           <Route path="/akun" element={<Account />} />

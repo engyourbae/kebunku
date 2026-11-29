@@ -26,6 +26,7 @@ describe('render halaman tanpa env Firebase', () => {
     ['/', 'Panduan kebun'],
     ['/pengetahuan', 'Yang belum terjawab'],
     ['/kalkulator', 'Kalkulator pupuk dan kapur'],
+    ['/sumber', 'Sumber rujukan'],
     ['/masuk', 'Konfigurasi Firebase belum lengkap'],
     ['/daftar', 'menunggu persetujuan admin'],
     ['/akun', 'Anda belum masuk'],

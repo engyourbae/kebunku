@@ -1,57 +1,16 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useAuth } from '../lib/auth/AuthContext';
-import { type PendingUser, listPendingUsers, setUserStatus } from '../lib/auth/authService';
 import { envStatus } from '../lib/env';
+import AuditLog from './admin/AuditLog';
+import UserManager from './admin/UserManager';
 
-function PendingList({ adminUid }: { adminUid: string }) {
-  const [items, setItems] = useState<PendingUser[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [busyUid, setBusyUid] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    setError(null);
-    try {
-      setItems(await listPendingUsers());
-    } catch (e) {
-      setError(`Gagal memuat daftar (${e instanceof Error ? e.message : 'galat'}).`);
-    }
-  }, []);
-  useEffect(() => { void load(); }, [load]);
-
-  const act = async (u: PendingUser, kind: 'approve' | 'reject') => {
-    const verb = kind === 'approve' ? 'menyetujui' : 'menolak';
-    if (!window.confirm(`Yakin ${verb} akun "${u.username}"?`)) return;
-    setBusyUid(u.uid);
-    setError(null);
-    try {
-      await setUserStatus(adminUid, u.uid, kind === 'approve' ? 'approved' : 'rejected', kind);
-      await load();
-    } catch (e) {
-      setError(`Aksi gagal (${e instanceof Error ? e.message : 'galat'}).`);
-    } finally {
-      setBusyUid(null);
-    }
-  };
-
+function AdminPanel({ adminUid }: { adminUid: string }) {
+  const [changes, setChanges] = useState(0);
   return (
-    <section className="space-y-2">
-      <h2 className="font-semibold">Permintaan akun (menunggu)</h2>
-      {error && <p role="alert" className="rounded bg-stop-100 p-2 text-sm text-stop-700">{error}</p>}
-      {items === null && !error && <p role="status" className="text-sm">Memuat…</p>}
-      {items?.length === 0 && <p className="text-sm">Tidak ada permintaan yang menunggu.</p>}
-      <ul className="space-y-2">
-        {items?.map((u) => (
-          <li key={u.uid} className="flex items-center justify-between rounded border border-leaf-100 bg-white p-3 text-sm">
-            <span>{u.username}</span>
-            <span className="flex gap-2">
-              <button type="button" disabled={busyUid === u.uid} onClick={() => void act(u, 'approve')} className="rounded bg-leaf-600 px-3 py-1 text-white disabled:opacity-50">Setujui</button>
-              <button type="button" disabled={busyUid === u.uid} onClick={() => void act(u, 'reject')} className="rounded border border-stop-700 px-3 py-1 text-stop-700 disabled:opacity-50">Tolak</button>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className="text-xs text-soil-600">Suspend, aktifkan kembali, dan tampilan audit log menyusul di Phase 9.</p>
-    </section>
+    <div className="space-y-6">
+      <UserManager adminUid={adminUid} onChanged={() => setChanges((n) => n + 1)} />
+      <AuditLog key={changes} />
+    </div>
   );
 }
 
@@ -120,7 +79,7 @@ export default function Admin() {
       {state.kind === 'google' && state.isAdmin && (
         <div className="space-y-4">
           <p className="text-sm">Masuk sebagai admin{state.name ? `: ${state.name}` : ''}.</p>
-          <PendingList adminUid={state.uid} />
+          <AdminPanel adminUid={state.uid} />
         </div>
       )}
 

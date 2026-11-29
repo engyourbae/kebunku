@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { allEntries, allGaps } from '../lib/kb/loader';
 import EntryCard from '../components/EntryCard';
 import GapPanel from '../components/GapPanel';
@@ -11,6 +12,7 @@ export default function Knowledge() {
   return (
     <div className="space-y-4">
       <h1 className="text-xl font-semibold">Pengetahuan</h1>
+      <p className="text-sm">Setiap entri mencantumkan sumbernya. Lihat <Link className="underline" to="/sumber">daftar semua sumber dan tingkat bacanya</Link>.</p>
       <GapPanel gaps={allGaps()} />
       <label className="block text-sm">
         Kategori{' '}
