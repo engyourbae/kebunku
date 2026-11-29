@@ -56,7 +56,7 @@ function PendingList({ adminUid }: { adminUid: string }) {
 }
 
 export default function Admin() {
-  const { state, adminGoogle, logout } = useAuth();
+  const { state, adminGoogle, logout, refresh } = useAuth();
   const [error, setError] = useState<string | null>(null);
 
   const signIn = async () => {
@@ -75,7 +75,28 @@ export default function Admin() {
       {error && <p role="alert" className="rounded bg-stop-100 p-2 text-sm text-stop-700">{error}</p>}
 
       {state.kind === 'loading' && <p role="status">Memuat…</p>}
-      {state.kind === 'error' && <p role="alert" className="rounded bg-stop-100 p-2 text-sm text-stop-700">{state.message}</p>}
+      {state.kind === 'error' && (
+        <div className="space-y-3">
+          <p role="alert" className="rounded bg-stop-100 p-2 text-sm text-stop-700">{state.message}</p>
+          {state.uid && state.isGoogle && (
+            <div className="space-y-2 rounded-lg border border-warn-700 bg-warn-100 p-4 text-sm text-warn-700">
+              <p>
+                Login Google berhasil, tetapi server menolak pembacaan data admin. Ini wajar jika Rules baru belum dideploy.
+                UID akun ini (salin utuh):
+              </p>
+              <code className="block break-all rounded bg-white p-2 text-soil-900">{state.uid}</code>
+              <p>
+                Buat dokumen di Firestore Console: koleksi <code>adminUids</code>, Document ID = UID di atas. Lalu deploy Firestore Rules
+                terbaru dan muat ulang halaman ini.
+              </p>
+            </div>
+          )}
+          <div className="flex gap-2">
+            <button type="button" onClick={refresh} className="rounded border border-leaf-600 px-3 py-1 text-sm">Coba lagi</button>
+            {state.uid && <button type="button" onClick={() => void logout()} className="rounded border border-leaf-600 px-3 py-1 text-sm">Keluar</button>}
+          </div>
+        </div>
+      )}
 
       {(state.kind === 'signedOut' || state.kind === 'user') && (
         <div className="space-y-2">
