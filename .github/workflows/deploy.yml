@@ -1,3 +1,5 @@
+# Konfigurasi web Firebase bersifat publik (terkirim ke browser), jadi dipakai sebagai nilai cadangan bila Variables repo kosong.
+# Variables repo (bila diisi) lebih diutamakan.
 # KERANGKA — belum dijalankan di GitHub. Aktifkan Pages (Source: GitHub Actions) di repo engyourbae/kebunku.
 name: Deploy Kebunku
 on:
@@ -26,12 +28,12 @@ jobs:
       - run: npm run build
         env:
           VITE_STRICT_ENV: 'true'
-          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
-          VITE_FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
-          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ vars.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY || 'AIzaSyDFg3IjcBufvVmj9aiKPVSLBdZcB34e9Mc' }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN || 'kebunku-f7d8c.firebaseapp.com' }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID || 'kebunku-f7d8c' }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID || '1:1092338271885:web:e928d620e16dd44211c4c4' }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET || 'kebunku-f7d8c.firebasestorage.app' }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ vars.VITE_FIREBASE_MESSAGING_SENDER_ID || '1092338271885' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
