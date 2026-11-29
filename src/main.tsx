@@ -5,9 +5,21 @@ import { registerSW } from 'virtual:pwa-register';
 import App from './App';
 import { AuthProvider } from './lib/auth/AuthContext';
 import './index.css';
+import { pwaStore, watchConnectivity } from './lib/pwa';
 import { normalizeAdminHash } from './lib/route';
+import { applyTheme, readPref } from './lib/theme';
 
-registerSW({ immediate: true });
+applyTheme(readPref());
+
+// Mode "prompt": versi baru tidak diterapkan diam-diam; pengguna memilih lewat banner (StatusBanners).
+const updateSW = registerSW({
+  immediate: true,
+  onNeedRefresh: () => pwaStore.setNeedRefresh(true),
+  onOfflineReady: () => pwaStore.setOfflineReady(true),
+  onRegisterError: (e) => console.error('Pendaftaran service worker gagal', e),
+});
+pwaStore.setUpdater(updateSW);
+watchConnectivity(window, () => navigator.onLine);
 
 // "/#admin" -> "/#/admin" (saat dimuat dan saat hash diubah manual). Ini hanya membuka halaman; otorisasi tetap di Firebase/Rules.
 const fixAdminHash = () => {

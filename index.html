@@ -2,12 +2,50 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/kebunku/icon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#2F5D46" />
-    <title>Kebunku</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Kebunku — Asisten Bertani di Pekarangan</title>
+    <meta name="description" content="Pendamping budidaya pekarangan: panduan bersumber, kalkulator dengan batas yang jelas, dan catatan kebun, dengan dasar bukti yang bisa diperiksa." />
+    <meta name="robots" content="index,follow" />
+    <meta name="application-name" content="Kebunku" />
+    <meta name="theme-color" content="#2F5D46" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111A15" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Kebunku" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <link rel="canonical" href="https://engyourbae.github.io/kebunku/" />
+    <link rel="icon" href="/kebunku/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/kebunku/favicon.svg" />
+    <link rel="apple-touch-icon" href="/kebunku/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kebunku" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content="Kebunku — Asisten Bertani di Pekarangan" />
+    <meta property="og:description" content="Panduan budidaya pekarangan dengan sumber yang bisa diperiksa dan batas yang jelas." />
+    <meta property="og:url" content="https://engyourbae.github.io/kebunku/" />
+    <meta property="og:image" content="https://engyourbae.github.io/kebunku/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo Kebunku: tunas di dalam lingkaran, dengan tulisan Kebunku" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kebunku — Asisten Bertani di Pekarangan" />
+    <meta name="twitter:description" content="Panduan budidaya pekarangan dengan sumber yang bisa diperiksa dan batas yang jelas." />
+    <meta name="twitter:image" content="https://engyourbae.github.io/kebunku/og-image.png" />
+
+    <!-- Terapkan tema sebelum render pertama agar tidak berkedip. Logika sama dengan src/lib/theme.ts. -->
+    <script>
+      try {
+        var p = localStorage.getItem('kebunku.theme');
+        var dark = p === 'dark' || ((p !== 'light') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
   </head>
   <body>
+    <noscript>Kebunku membutuhkan JavaScript untuk berjalan.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

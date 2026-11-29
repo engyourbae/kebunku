@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Offline — Kebunku</title>
+  <style>
+    :root { --bg:#EEF3EC; --fg:#2A2118; --head:#1E3D2E; --btn:#2F5D46; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#111A15; --fg:#EDE8DF; --head:#CFE5C9; } }
+    html, body { margin:0; min-height:100%; background:var(--bg); color:var(--fg); font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
+    main { max-width:28rem; margin:0 auto; padding:4rem 1.25rem; text-align:center; }
+    img { width:72px; height:72px; border-radius:16px; }
+    h1 { color:var(--head); font-size:1.5rem; margin:1rem 0 .5rem; }
+    p { line-height:1.5; }
+    a, button { display:inline-block; min-height:44px; padding:.65rem 1rem; margin:.25rem; border-radius:.5rem; font:inherit; cursor:pointer; text-decoration:none; }
+    button { background:var(--btn); color:#fff; border:1px solid var(--btn); }
+    a { color:var(--head); border:1px solid var(--btn); }
+    :focus-visible { outline:2px solid #7DB88F; outline-offset:2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="icon.svg" alt="" width="72" height="72" />
+    <h1>Anda sedang offline</h1>
+    <p>Halaman ini belum tersimpan di perangkat. Sambungkan internet, lalu coba lagi. Halaman yang pernah dibuka dan tersimpan tetap bisa dibuka dari beranda.</p>
+    <button type="button" onclick="location.reload()">Coba lagi</button>
+    <a href="./">Ke beranda</a>
+  </main>
+</body>
+</html>

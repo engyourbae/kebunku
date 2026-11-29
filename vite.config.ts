@@ -21,13 +21,17 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       VitePWA({
-        registerType: 'autoUpdate',
-        includeAssets: ['icon.svg'],
+        // 'prompt': versi baru menunggu persetujuan pengguna lewat banner (src/components/StatusBanners.tsx).
+        registerType: 'prompt',
+        includeAssets: ['icon.svg', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'offline.html'],
+        workbox: { navigateFallback: 'index.html', cleanupOutdatedCaches: true },
         manifest: {
           name: 'Kebunku',
           short_name: 'Kebunku',
-          description: 'Catatan dan panduan kebun sayuran daun, dengan sumber yang bisa diperiksa.',
+          description: 'Pendamping budidaya pekarangan dengan panduan bersumber dan batas yang jelas.',
           lang: 'id',
+          id: '/kebunku/',
+          categories: ['lifestyle', 'productivity', 'education'],
           start_url: '/kebunku/#/',
           scope: '/kebunku/',
           display: 'standalone',
@@ -36,7 +40,7 @@ export default defineConfig(({ mode }) => {
           icons: [
             { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
             { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
-            { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+            { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           ],
         },
       }),
