@@ -6,7 +6,7 @@ import {
   assertSucceeds,
   initializeTestEnvironment,
 } from '@firebase/rules-unit-testing';
-import { doc, getDoc, serverTimestamp, setDoc, updateDoc, writeBatch, getDocs, collection } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc, updateDoc, writeBatch } from 'firebase/firestore';
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
 
 // Dijalankan lewat: npm run test:rules (dari folder utama). Butuh Java + Firestore Emulator.
@@ -171,6 +171,114 @@ describe('admin', () => {
   it('UID admin yang login lewat password (bukan Google) tidak dianggap admin', async () => {
     await seed('u1', 'pending');
     await assertFails(getDocs(collection(asUser(ADMIN), 'users')));
+  });
+});
+
+describe('transisi status admin', () => {
+  const setStatus = (uid: string, status: string) =>
+    updateDoc(doc(asGoogle(ADMIN), 'users', uid), { status, updatedAt: serverTimestamp(), statusChangedBy: ADMIN });
+  it('transisi yang sah: pending->approved/rejected, approved->suspended, suspended->approved, rejected->approved', async () => {
+    await seed('a', 'pending'); await assertSucceeds(setStatus('a', 'approved'));
+    await assertSucceeds(setStatus('a', 'suspended'));
+    await assertSucceeds(setStatus('a', 'approved'));
+    await seed('b', 'pending'); await assertSucceeds(setStatus('b', 'rejected'));
+    await assertSucceeds(setStatus('b', 'approved'));
+  });
+  it('transisi tidak sah ditolak: pending->suspended, approved->pending, approved->rejected, suspended->rejected', async () => {
+    await seed('c', 'pending'); await assertFails(setStatus('c', 'suspended'));
+    await seed('d', 'approved'); await assertFails(setStatus('d', 'pending')); await assertFails(setStatus('d', 'rejected'));
+    await seed('e', 'suspended'); await assertFails(setStatus('e', 'rejected'));
+  });
+  it('adminLogs: pasangan action/toStatus harus cocok', async () => {
+    const db = asGoogle(ADMIN);
+    const log = (action: string, toStatus: string) => setDoc(doc(collection(db, 'adminLogs')), { adminUid: ADMIN, action, targetUid: 'u1', toStatus, createdAt: serverTimestamp() });
+    await assertSucceeds(log('suspend', 'suspended'));
+    await assertSucceeds(log('reactivate', 'approved'));
+    await assertFails(log('approve', 'suspended'));
+    await assertFails(log('reject', 'approved'));
+  });
+});
+
+// ---- Koleksi data pengguna (Sesi 7) ----
+const D = () => new Date('2026-11-01T00:00:00Z');
+const base = (uid: string) => ({ ownerUid: uid, createdAt: serverTimestamp(), updatedAt: serverTimestamp(), version: 1 });
+const COLLECTIONS: { name: string; valid: () => Record<string, unknown>; invalid: Record<string, unknown>[] }[] = [
+  { name: 'soilRecords', valid: () => ({ date: D(), phValue: 6.5, phMethod: 'lab', texture: 'lempung', drainage: 'baik' }), invalid: [{ phValue: 15 }, { phMethod: 'tebakan' }, { date: 'kemarin' }] },
+  { name: 'compostBatches', valid: () => ({ name: 'Batch 1', process: 'wadah', startDate: D(), status: 'active' }), invalid: [{ status: 'mature' }, { status: 'mature', maturityChecks: ['a', 'b'] }, { process: 'sihir' }, { name: '' }] },
+  { name: 'plantings', valid: () => ({ plantId: 'cabai', status: 'planned', quantity: 3 }), invalid: [{ status: 'tumbuh' }, { quantity: 0 }, { plantId: '' }] },
+  { name: 'tasks', valid: () => ({ title: 'Cek hama', type: 'pengamatan_hama', status: 'pending', priority: 'today' }), invalid: [{ type: 'terbang' }, { status: 'selesai' }, { estimatedMinutes: 99999 }] },
+  { name: 'fertilizerRecords', valid: () => ({ date: D(), fertilizerName: 'Kompos', kind: 'organik', amount: 500, unit: 'g' }), invalid: [{ amount: -1 }, { amount: 0 }, { unit: 'karung' }] },
+  { name: 'pestRecords', valid: () => ({ date: D(), symptoms: ['daun berlubang'] }), invalid: [{ symptoms: [] }, { symptoms: 'daun berlubang' }, { severity: 'parah' }] },
+  { name: 'harvestRecords', valid: () => ({ date: D(), plantingId: 'p1', weightG: 250 }), invalid: [{ weightG: -5 }, { plantingId: '' }, { quality: 'super' }] },
+  { name: 'activityLogs', valid: () => ({ type: 'siram', date: D(), durationMinutes: 10 }), invalid: [{ durationMinutes: 99999 }, { type: '' }] },
+  { name: 'experiments', valid: () => ({ title: 'Mulsa vs tanpa', hypothesis: 'Mulsa menahan lembap', status: 'planned' }), invalid: [{ status: 'selesai' }, { hypothesis: '' }] },
+];
+
+describe.each(COLLECTIONS)('koleksi $name', ({ name, valid, invalid }) => {
+  const mk = (uid: string, extra: Record<string, unknown> = {}) => ({ ...base(uid), ...valid(), ...extra });
+  const ref = (db: ReturnType<typeof asUser>, uid: string, id = 'x1') => doc(db, 'users', uid, name, id);
+
+  it('approved bisa membuat, membaca, dan menghapus miliknya', async () => {
+    await seed('u1', 'approved');
+    const db = asUser('u1');
+    await assertSucceeds(setDoc(ref(db, 'u1'), mk('u1')));
+    await assertSucceeds(getDoc(ref(db, 'u1')));
+    await assertSucceeds(getDocs(collection(db, 'users', 'u1', name)));
+    await assertSucceeds(deleteDoc(ref(db, 'u1')));
+  });
+  it('pending/rejected/suspended ditolak', async () => {
+    for (const st of ['pending', 'rejected', 'suspended']) {
+      const uid = `y-${st}`;
+      await seed(uid, st);
+      await assertFails(setDoc(ref(asUser(uid), uid), mk(uid)));
+      await assertFails(getDoc(ref(asUser(uid), uid)));
+    }
+  });
+  it('anonim dan akun Google non-admin ditolak', async () => {
+    await seed('u1', 'approved');
+    await assertFails(setDoc(ref(anon(), 'u1'), mk('u1')));
+    await assertFails(getDoc(ref(asGoogle('stranger'), 'u1')));
+  });
+  it('tidak bisa menyentuh data user lain', async () => {
+    await seed('u1', 'approved'); await seed('u2', 'approved');
+    await assertFails(setDoc(ref(asUser('u1'), 'u2'), mk('u2')));
+    await assertFails(getDoc(ref(asUser('u1'), 'u2')));
+  });
+  it('ownerUid orang lain, field tambahan, dan field wajib hilang ditolak', async () => {
+    await seed('u1', 'approved');
+    const db = asUser('u1');
+    await assertFails(setDoc(ref(db, 'u1', 'a'), mk('u1', { ownerUid: 'u2' })));
+    await assertFails(setDoc(ref(db, 'u1', 'b'), mk('u1', { isAdmin: true })));
+    const { createdAt: _c, ...noCreated } = mk('u1');
+    await assertFails(setDoc(ref(db, 'u1', 'c'), noCreated));
+  });
+  it.each(invalid.map((x, i) => [i, x] as const))('nilai tidak valid #%i ditolak', async (_i, bad) => {
+    await seed('u1', 'approved');
+    await assertFails(setDoc(ref(asUser('u1'), 'u1'), mk('u1', bad)));
+  });
+  it('createdAt tidak bisa diubah saat update', async () => {
+    await seed('u1', 'approved');
+    const db = asUser('u1');
+    await assertSucceeds(setDoc(ref(db, 'u1'), mk('u1')));
+    const created = (await getDoc(ref(db, 'u1'))).data()?.createdAt;
+    await assertSucceeds(setDoc(ref(db, 'u1'), { ...mk('u1'), createdAt: created, notes: 'diubah' }));
+    await assertFails(setDoc(ref(db, 'u1'), { ...mk('u1'), createdAt: new Date('2020-01-01T00:00:00Z') }));
+  });
+  it('suspended tidak bisa menghapus data lamanya', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'users', 'z', name, 'old'), { ...valid(), ownerUid: 'z', createdAt: new Date(), updatedAt: new Date(), version: 1 });
+    });
+    await seed('z', 'suspended');
+    await assertFails(deleteDoc(doc(asUser('z'), 'users', 'z', name, 'old')));
+  });
+});
+
+describe('kompos: status mature butuh indikator', () => {
+  it('mature dengan >=3 indikator diterima', async () => {
+    await seed('u1', 'approved');
+    await assertSucceeds(setDoc(doc(asUser('u1'), 'users', 'u1', 'compostBatches', 'm1'), {
+      ...base('u1'), name: 'B', process: 'wadah', startDate: D(), status: 'mature', maturityChecks: ['bau tanah', 'suhu stabil', 'remah gembur'],
+    }));
   });
 });
 
