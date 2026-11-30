@@ -19,6 +19,14 @@ service cloud.firestore {
 
     function validStatus(s) { return s in ['pending', 'approved', 'rejected', 'suspended']; }
 
+    // Harus sama dengan ALLOWED di src/lib/admin/actions.ts.
+    function validTransition(fromS, toS) {
+      return (fromS == 'pending' && toS in ['approved', 'rejected'])
+        || (fromS == 'approved' && toS == 'suspended')
+        || (fromS == 'rejected' && toS == 'approved')
+        || (fromS == 'suspended' && toS == 'approved');
+    }
+
     function reservedName(n) {
       return n in ['admin', 'administrator', 'root', 'system', 'sistem', 'support', 'help', 'kebunku', 'null',
                    'undefined', 'moderator', 'staff', 'owner', 'superuser', 'official', 'api', 'www',
@@ -55,6 +63,7 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt', 'statusChangedBy'])
         && validStatus(request.resource.data.status)
+        && validTransition(resource.data.status, request.resource.data.status)
         && request.resource.data.statusChangedBy == request.auth.uid
         && request.resource.data.updatedAt == request.time;
 
@@ -83,6 +92,10 @@ service cloud.firestore {
         && request.resource.data.action in ['approve', 'reject', 'suspend', 'reactivate']
         && request.resource.data.targetUid is string && request.resource.data.targetUid.size() > 0
         && validStatus(request.resource.data.toStatus)
+        && ((request.resource.data.action == 'approve' && request.resource.data.toStatus == 'approved')
+          || (request.resource.data.action == 'reject' && request.resource.data.toStatus == 'rejected')
+          || (request.resource.data.action == 'suspend' && request.resource.data.toStatus == 'suspended')
+          || (request.resource.data.action == 'reactivate' && request.resource.data.toStatus == 'approved'))
         && request.resource.data.createdAt == request.time;
       allow update, delete: if false;
     }
@@ -102,6 +115,186 @@ service cloud.firestore {
       allow read: if isApproved(uid);
       allow create: if isApproved(uid) && validGarden(uid) && request.resource.data.createdAt == request.time;
       allow update: if isApproved(uid) && validGarden(uid)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isApproved(uid);
+    }
+
+    // ---- Pembantu validasi data pengguna (Sesi 7) ----
+    function commonKeys() { return ['ownerUid', 'createdAt', 'updatedAt', 'version', 'notes', 'gardenId']; }
+    function requiredKeys() { return ['ownerUid', 'createdAt', 'updatedAt', 'version']; }
+    function isStr(d, k, mn, mx) { return k in d && d[k] is string && d[k].size() >= mn && d[k].size() <= mx; }
+    function optStr(d, k, mx) { return !(k in d) || (d[k] is string && d[k].size() <= mx); }
+    function oneOf(d, k, list) { return k in d && d[k] in list; }
+    function optOneOf(d, k, list) { return !(k in d) || d[k] in list; }
+    function optNum(d, k, lo, hi) { return !(k in d) || (d[k] is number && d[k] >= lo && d[k] <= hi); }
+    function optInt(d, k, lo, hi) { return !(k in d) || (d[k] is int && d[k] >= lo && d[k] <= hi); }
+    function isTs(d, k) { return k in d && d[k] is timestamp; }
+    function optTs(d, k) { return !(k in d) || d[k] is timestamp; }
+    function baseOk(d, uid) {
+      return d.ownerUid == uid && d.version is int && d.version >= 1 && d.updatedAt == request.time
+        && optStr(d, 'notes', 1000) && optStr(d, 'gardenId', 100);
+    }
+
+    function validSoil(d, uid) {
+      return d.keys().hasOnly(commonKeys().concat(['date', 'phValue', 'phMethod', 'texture', 'drainage', 'compaction', 'organicMatter', 'conditionNote']))
+        && d.keys().hasAll(requiredKeys().concat(['date']))
+        && baseOk(d, uid) && isTs(d, 'date')
+        && optNum(d, 'phValue', 0, 14)
+        && optOneOf(d, 'phMethod', ['lab', 'strip', 'lakmus', 'elektroda', 'stick', 'lainnya'])
+        && optOneOf(d, 'texture', ['pasir', 'lempung', 'liat', 'lempung_berpasir', 'lempung_berliat', 'lainnya'])
+        && optOneOf(d, 'drainage', ['baik', 'sedang', 'buruk'])
+        && optOneOf(d, 'compaction', ['gembur', 'sedang', 'padat'])
+        && optOneOf(d, 'organicMatter', ['rendah', 'sedang', 'tinggi'])
+        && optStr(d, 'conditionNote', 200);
+    }
+
+    // Status 'mature' hanya sah bila ada indikator kematangan (minimal 3 butir), bukan karena timer.
+    function validCompost(d, uid) {
+      return d.keys().hasOnly(commonKeys().concat(['name', 'process', 'startDate', 'status', 'volumeLiters', 'maturityChecks']))
+        && d.keys().hasAll(requiredKeys().concat(['name', 'process', 'startDate', 'status']))
+        && baseOk(d, uid)
+        && isStr(d, 'name', 1, 100) && isTs(d, 'startDate')
+        && oneOf(d, 'process', ['aerob_tumpukan', 'wadah', 'bokashi', 'vermikompos', 'kompos_daun', 'lainnya'])
+        && oneOf(d, 'status', ['setup', 'active', 'monitoring', 'needs_attention', 'maturing', 'ready_for_assessment', 'mature', 'failed'])
+        && optNum(d, 'volumeLiters', 0, 100000)
+        && (!('maturityChecks' in d) || (d.maturityChecks is list && d.maturityChecks.size() <= 10))
+        && (d.status != 'mature' || ('maturityChecks' in d && d.maturityChecks is list && d.maturityChecks.size() >= 3));
+    }
+
+    function validPlanting(d, uid) {
+      return d.keys().hasOnly(commonKeys().concat(['plantId', 'variety', 'location', 'status', 'sowDate', 'plantDate', 'quantity', 'seedSource', 'medium', 'expectedHarvest', 'actualHarvest']))
+        && d.keys().hasAll(requiredKeys().concat(['plantId', 'status']))
+        && baseOk(d, uid)
+        && isStr(d, 'plantId', 1, 60) && optStr(d, 'variety', 100) && optStr(d, 'location', 100)
+        && oneOf(d, 'status', ['planned', 'seed_preparation', 'seedling', 'transplanting', 'vegetative', 'flowering', 'fruiting', 'harvesting', 'completed', 'failed'])
+        && optTs(d, 'sowDate') && optTs(d, 'plantDate') && optTs(d, 'expectedHarvest') && optTs(d, 'actualHarvest')
+        && optInt(d, 'quantity', 1, 100000)
+        && optStr(d, 'seedSource', 100) && optStr(d, 'medium', 100);
+    }
+
+    function validTask(d, uid) {
+      return d.keys().hasOnly(commonKeys().concat(['title', 'description', 'type', 'status', 'priority', 'dueDate', 'plantingId', 'estimatedMinutes', 'actualMinutes', 'trigger']))
+        && d.keys().hasAll(requiredKeys().concat(['title', 'type', 'status']))
+        && baseOk(d, uid)
+        && isStr(d, 'title', 1, 120) && optStr(d, 'description', 1000)
+        && oneOf(d, 'type', ['pemeriksaan', 'penyiraman', 'pemupukan', 'penyulaman', 'penyiangan', 'pemangkasan', 'pengamatan_hama', 'pengamatan_penyakit', 'penggemburan', 'pembumbunan', 'mulsa', 'pembalikan_kompos', 'pengukuran_ph', 'panen', 'pembersihan'])
+        && oneOf(d, 'status', ['pending', 'done', 'postponed', 'cancelled'])
+        && optOneOf(d, 'priority', ['critical', 'today', 'can_postpone', 'monitor'])
+        && optTs(d, 'dueDate') && optStr(d, 'plantingId', 100)
+        && optInt(d, 'estimatedMinutes', 0, 1440) && optInt(d, 'actualMinutes', 0, 1440)
+        && optStr(d, 'trigger', 200);
+    }
+
+    function validFertilizer(d, uid) {
+      return d.keys().hasOnly(commonKeys().concat(['date', 'fertilizerName', 'kind', 'amount', 'unit', 'plantingId', 'costIdr']))
+        && d.keys().hasAll(requiredKeys().concat(['date', 'fertilizerName', 'kind', 'amount', 'unit']))
+        && baseOk(d, uid) && isTs(d, 'date')
+        && isStr(d, 'fertilizerName', 1, 100)
+        && oneOf(d, 'kind', ['organik', 'anorganik', 'hayati', 'lainnya'])
+        && d.amount is number && d.amount > 0 && d.amount <= 1000000
+        && oneOf(d, 'unit', ['g', 'kg', 'ml', 'l'])
+        && optStr(d, 'plantingId', 100) && optNum(d, 'costIdr', 0, 1000000000);
+    }
+
+    function validPest(d, uid) {
+      return d.keys().hasOnly(commonKeys().concat(['date', 'plantId', 'symptoms', 'severity', 'action', 'outcome']))
+        && d.keys().hasAll(requiredKeys().concat(['date', 'symptoms']))
+        && baseOk(d, uid) && isTs(d, 'date')
+        && d.symptoms is list && d.symptoms.size() >= 1 && d.symptoms.size() <= 20
+        && optStr(d, 'plantId', 100)
+        && optOneOf(d, 'severity', ['ringan', 'sedang', 'berat'])
+        && optStr(d, 'action', 500) && optStr(d, 'outcome', 500);
+    }
+
+    function validHarvest(d, uid) {
+      return d.keys().hasOnly(commonKeys().concat(['date', 'plantingId', 'weightG', 'count', 'quality', 'consumedG', 'soldG', 'wasteG']))
+        && d.keys().hasAll(requiredKeys().concat(['date', 'plantingId']))
+        && baseOk(d, uid) && isTs(d, 'date')
+        && isStr(d, 'plantingId', 1, 100)
+        && optNum(d, 'weightG', 0, 100000000) && optInt(d, 'count', 0, 1000000)
+        && optOneOf(d, 'quality', ['baik', 'sedang', 'buruk'])
+        && optNum(d, 'consumedG', 0, 100000000) && optNum(d, 'soldG', 0, 100000000) && optNum(d, 'wasteG', 0, 100000000);
+    }
+
+    function validActivity(d, uid) {
+      return d.keys().hasOnly(commonKeys().concat(['type', 'date', 'durationMinutes', 'costIdr', 'refId']))
+        && d.keys().hasAll(requiredKeys().concat(['type', 'date']))
+        && baseOk(d, uid) && isTs(d, 'date')
+        && isStr(d, 'type', 1, 40)
+        && optInt(d, 'durationMinutes', 0, 1440) && optNum(d, 'costIdr', 0, 1000000000)
+        && optStr(d, 'refId', 100);
+    }
+
+    function validExperiment(d, uid) {
+      return d.keys().hasOnly(commonKeys().concat(['title', 'hypothesis', 'method', 'status', 'startDate', 'endDate', 'conclusion']))
+        && d.keys().hasAll(requiredKeys().concat(['title', 'hypothesis', 'status']))
+        && baseOk(d, uid)
+        && isStr(d, 'title', 1, 120) && isStr(d, 'hypothesis', 1, 500)
+        && optStr(d, 'method', 1000) && optStr(d, 'conclusion', 1000)
+        && oneOf(d, 'status', ['planned', 'running', 'finished', 'cancelled'])
+        && optTs(d, 'startDate') && optTs(d, 'endDate');
+    }
+
+    match /users/{uid}/soilRecords/{docId} {
+      allow read: if isApproved(uid);
+      allow create: if isApproved(uid) && validSoil(request.resource.data, uid) && request.resource.data.createdAt == request.time;
+      allow update: if isApproved(uid) && validSoil(request.resource.data, uid)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isApproved(uid);
+    }
+    match /users/{uid}/compostBatches/{docId} {
+      allow read: if isApproved(uid);
+      allow create: if isApproved(uid) && validCompost(request.resource.data, uid) && request.resource.data.createdAt == request.time;
+      allow update: if isApproved(uid) && validCompost(request.resource.data, uid)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isApproved(uid);
+    }
+    match /users/{uid}/plantings/{docId} {
+      allow read: if isApproved(uid);
+      allow create: if isApproved(uid) && validPlanting(request.resource.data, uid) && request.resource.data.createdAt == request.time;
+      allow update: if isApproved(uid) && validPlanting(request.resource.data, uid)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isApproved(uid);
+    }
+    match /users/{uid}/tasks/{docId} {
+      allow read: if isApproved(uid);
+      allow create: if isApproved(uid) && validTask(request.resource.data, uid) && request.resource.data.createdAt == request.time;
+      allow update: if isApproved(uid) && validTask(request.resource.data, uid)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isApproved(uid);
+    }
+    match /users/{uid}/fertilizerRecords/{docId} {
+      allow read: if isApproved(uid);
+      allow create: if isApproved(uid) && validFertilizer(request.resource.data, uid) && request.resource.data.createdAt == request.time;
+      allow update: if isApproved(uid) && validFertilizer(request.resource.data, uid)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isApproved(uid);
+    }
+    match /users/{uid}/pestRecords/{docId} {
+      allow read: if isApproved(uid);
+      allow create: if isApproved(uid) && validPest(request.resource.data, uid) && request.resource.data.createdAt == request.time;
+      allow update: if isApproved(uid) && validPest(request.resource.data, uid)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isApproved(uid);
+    }
+    match /users/{uid}/harvestRecords/{docId} {
+      allow read: if isApproved(uid);
+      allow create: if isApproved(uid) && validHarvest(request.resource.data, uid) && request.resource.data.createdAt == request.time;
+      allow update: if isApproved(uid) && validHarvest(request.resource.data, uid)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isApproved(uid);
+    }
+    match /users/{uid}/activityLogs/{docId} {
+      allow read: if isApproved(uid);
+      allow create: if isApproved(uid) && validActivity(request.resource.data, uid) && request.resource.data.createdAt == request.time;
+      allow update: if isApproved(uid) && validActivity(request.resource.data, uid)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isApproved(uid);
+    }
+    match /users/{uid}/experiments/{docId} {
+      allow read: if isApproved(uid);
+      allow create: if isApproved(uid) && validExperiment(request.resource.data, uid) && request.resource.data.createdAt == request.time;
+      allow update: if isApproved(uid) && validExperiment(request.resource.data, uid)
         && request.resource.data.createdAt == resource.data.createdAt;
       allow delete: if isApproved(uid);
     }
